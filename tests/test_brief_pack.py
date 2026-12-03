@@ -335,3 +335,44 @@ def test_page_h_reconciles_48_and_49_in_the_records_own_counts():
               json.loads((OUT / "numbers.json").read_text(encoding="utf-8"))["H_limits.md"]}
     assert ("record counts.indicators", str(rec["counts"]["indicators"])) in ledger
     assert ("AssessmentIndicator nodes in the record", str(len(inds))) in ledger
+
+
+# ------------------------------------------------------------------------------ AR-004
+# `cc_tasks/2026-12-02_AR-004_main_is_green_again_and_the_two_factory_filings_are_answered.md`
+# Part A: H embedded ResearchTask `8a9a89d7`'s state from the live projection; the prune job
+# withdrew it on 2026-11-22 and the committed page went stale with no code change, holding the
+# daily suite red for ten days. A generated page reads Seldon artifact state at `EVENTS_PIN`.
+
+#: The commit that recorded the prune's withdrawal of `8a9a89d7` (event `6a3da07f`); its parent
+#: still holds the task `proposed`. Real history, so the test needs no fixture repository.
+PRUNE_COMMIT = "0c0537c14d5a8b7118fed62db1aa88ffe8f5d01b"
+NSDS_TASK = "8a9a89d7-4e40-4f1c-8fcf-1f68c0abf8b7"
+
+
+def test_pages_that_name_seldon_artifacts_render_without_the_graph():
+    """F and H can no longer read the live projection: they are in the graph-free render."""
+    files = B.render(None)
+    assert {"F_results_pointer.md", "H_limits.md"} <= set(files)
+    assert not {"F_results_pointer.md", "H_limits.md"} & set(B.GRAPH_PAGES)
+
+
+def test_a_task_state_is_read_at_the_events_pin_not_the_live_store():
+    before = B.pinned_artifacts(PRUNE_COMMIT + "~1")[NSDS_TASK]
+    after = B.pinned_artifacts(PRUNE_COMMIT)[NSDS_TASK]
+    assert (before["state"], after["state"]) == ("proposed", "withdrawn")
+    assert after["props"]["terminal_reason"] == "stale 60 days, no trigger seen"
+
+
+def test_h_states_each_roadmap_task_as_the_pin_projects_it():
+    text = (OUT / "H_limits.md").read_text(encoding="utf-8")
+    assert f"`{B.EVENTS_PIN[:12]}`" in text
+    named = {aid: a for aid, a in B.pinned_artifacts().items() if aid.startswith(B.ROADMAP_TASKS)}
+    assert len(named) == len(B.ROADMAP_TASKS)
+    for aid, a in named.items():
+        assert f"* `{aid[:8]}` ({a['state']}):" in text
+
+
+def test_an_events_pin_the_checkout_lacks_fails_naming_the_sha():
+    missing = "0123456789abcdef0123456789abcdef01234567"
+    with pytest.raises(SystemExit, match=missing):
+        B.pinned_artifacts(missing)

@@ -18,8 +18,11 @@ crosswalk skeleton it is generated from, the corpus manifest, the rule registry
 (`assessment/harness/scan/rules`), the published matrices of the cycle of record
 (`docs/reports/publication.yaml: snapshot_cycle`), `scripts/score.py` and
 `scripts/report_traceability.py` as imported code, and the MCP verbs (`mcp/airkg_tools.py`), which
-read Neo4j for Finding reasons, retained-body digests and registered Results. The pages that need
-the graph are listed in `GRAPH_PAGES`; `--no-graph` renders every other page.
+read Neo4j for Finding reasons and retained-body digests, and this repository's
+`seldon_events.jsonl` at the pinned commit `EVENTS_PIN` for the state of the Seldon artifacts a
+page names (registered Results, roadmap tasks): never the live projection's state, which moves
+under a committed page (AR-004). The pages that need the graph are listed in `GRAPH_PAGES`;
+`--no-graph` renders every other page.
 
 **Idempotence** is the regenerate-and-compare guard the other views use (`mcp/airkg_doc.py
 --check`, `scripts/score.py --check`): a second run is a byte-for-byte no-op, and
@@ -78,6 +81,19 @@ SELDON_REPO = Path("/Users/brock/GitHub/seldon")
 #: line citation to a commit: GitHub Docs, "Creating a permanent link to a code snippet"; for an
 #: output that depends only on declared inputs: reproducible-builds.org, "Definitions".
 SELDON_PIN = "2c76c65f562d1c584724e0daa436bf69357b6dc1"
+#: This repository's commit whose `seldon_events.jsonl` the pages that name Seldon artifacts
+#: (F's Results, H's roadmap tasks) read their state from, and the only place it is named
+#: (`cc_tasks/2026-12-02_AR-004_main_is_green_again_and_the_two_factory_filings_are_answered.md`
+#: Part A; `docs/evidence/ar004/part_a.md`). Until AR-004 those pages read `a.state` from the
+#: live Neo4j projection, so a task the prune job withdrew on 2026-11-22 turned a committed,
+#: generated page stale with no code change and held main red for ten days. The same rule as
+#: `SELDON_PIN`: a generated view depends only on declared inputs, and a live event store is not
+#: one. Moving this pin is an explicit act: edit it, regenerate, commit both together; the page
+#: says which commit its states are as of.
+EVENTS_PIN = "b6acf1a10630821d2b2f47946741764f3c54e869"
+EVENTS_FILE = "seldon_events.jsonl"
+#: The roadmap tasks page H names (id prefixes), read from the pinned event store.
+ROADMAP_TASKS = ("8a9a89d7", "bb46ddb5")
 PY = "/opt/anaconda3/bin/python3"
 TASK = "cc_tasks/2026-09-22_brief_material_pack_v2.md"
 GENERATOR = "scripts/build_brief_pack.py"
@@ -140,10 +156,11 @@ INSTRUMENTS = [
     ("DCAT-US", r"dcat-us|dcat.us"),
 ]
 
-#: Pages that need Neo4j: Finding reasons, retained digests, SUPERSEDES chains and registered
-#: Results live only on the projection.
-GRAPH_PAGES = ("E_architecture.md", "F_results_pointer.md", "G_census_dogfood.md",
-               "H_limits.md", "INDEX.md")
+#: Pages that need Neo4j: Finding reasons, retained digests and SUPERSEDES chains live only on
+#: the projection. F (registered Results) and H (roadmap tasks) read Seldon artifacts from the
+#: event store at `EVENTS_PIN` instead (AR-004), and INDEX lists every page, so it waits for E
+#: and G.
+GRAPH_PAGES = ("E_architecture.md", "G_census_dogfood.md", "INDEX.md")
 
 #: How many lines of a command's output the runbook shows, head and tail. The task: "its first
 #: lines of output pasted under it". The tail is kept too because a pytest verdict is its last
@@ -183,6 +200,18 @@ def pinned_text(path: str, sha: str | None = None) -> str | None:
     r = subprocess.run(["git", "-C", str(SELDON_REPO), "show", f"{sha}:{path}"],
                        capture_output=True, text=True)
     return r.stdout if r.returncode == 0 else None
+
+
+def pinned_artifacts(sha: str | None = None) -> dict:
+    """`{artifact_id: {"state", "type", "props", "links"}}` as this repository's `EVENTS_FILE`
+    at `sha` (default `EVENTS_PIN`) projects it. The fold is Seldon's own,
+    `seldon.core.kept_events.log_state` (`sync._apply_event`'s rules), adopted rather than
+    re-typed so this page and the projection cannot disagree on what an event means. A pin the
+    checkout does not hold stops the build (`git_out`): reading the live file instead is the
+    drift the pin exists to remove."""
+    from seldon.core.kept_events import log_state
+    text = git_out("show", f"{sha or EVENTS_PIN}:{EVENTS_FILE}")
+    return log_state([json.loads(line) for line in text.splitlines() if line.strip()])
 
 
 class SeldonFile:
@@ -230,6 +259,14 @@ class Sources:
         self._tools = None
         self._score = None
         self._usafacts = None
+        self._artifacts = None
+
+    @property
+    def artifacts(self) -> dict:
+        """Seldon artifacts as `EVENTS_FILE` at `EVENTS_PIN` projects them (`pinned_artifacts`)."""
+        if self._artifacts is None:
+            self._artifacts = pinned_artifacts()
+        return self._artifacts
 
     @property
     def usafacts(self) -> dict:
@@ -1317,7 +1354,8 @@ def tagged_results(path: Path) -> list:
 
 def page_f(s: Sources) -> Page:
     pg = Page("F_results_pointer.md", "F. Results",
-              [rel(PUBLICATION), rel(FRAME_SECTION), "Neo4j (Seldon Result artifacts)"], s)
+              [rel(PUBLICATION), rel(FRAME_SECTION),
+               f"{EVENTS_FILE}@{EVENTS_PIN[:12]} (Seldon Result artifacts)"], s)
     pub = s.publication
     ver = pub["version"]
     mats = sorted(p.name for p in (REPO / "docs" / "reports").glob(f"scan_matrix_*_{ver}.*"))
@@ -1338,14 +1376,15 @@ def page_f(s: Sources) -> Page:
     names = tagged_results(FRAME_SECTION)
     rows = []
     for name in names:
-        hits = s.gread("MATCH (a:Artifact:Result {name:$n}) RETURN a.artifact_id AS id, "
-                       "a.state AS state ORDER BY a.artifact_id", n=name)
-        rows.append([name, [h["id"] for h in hits] or "not on the graph",
-                     [h["state"] for h in hits]])
+        hits = sorted((aid, a["state"]) for aid, a in s.artifacts.items()
+                      if a["type"] == "Result" and a["props"].get("name") == name)
+        rows.append([name, [h[0] for h in hits] or "not on the graph",
+                     [h[1] for h in hits]])
     pg.add("", "## Headline Results", "",
            f"The headline Results are the ones the report's opening section quotes "
            f"(`{rel(FRAME_SECTION)}`, {pg.n(len(names), 'distinct {{result:}} names in 10_frame.md')} "
-           "names), each looked up on the Seldon graph by name.", "")
+           "names), each looked up on the Seldon graph by name, with its state as "
+           f"`{EVENTS_FILE}` at commit `{EVENTS_PIN[:12]}` projects it.", "")
     pg.add(*table(["Result", "artifact id", "state"], rows))
     return pg
 
@@ -1355,7 +1394,7 @@ def page_f(s: Sources) -> Page:
 def page_h(s: Sources, c_located: int) -> Page:
     pg = Page("H_limits.md", "H. Limits and roadmap",
               [rel(RECORD), "scripts/score.py", "scripts/report_traceability.py",
-               "Neo4j (ResearchTasks 8a9a89d7, bb46ddb5)"], s)
+               f"{EVENTS_FILE}@{EVENTS_PIN[:12]} (ResearchTasks {', '.join(ROADMAP_TASKS)})"], s)
     inds = [n["properties"] for n in s.inds]
     tiers = Counter(p.get("measurement_tier") or "unassigned" for p in inds)
     fw = [n["properties"] for n in s.inds if n["id"] not in s.candidates]
@@ -1473,12 +1512,18 @@ def page_h(s: Sources, c_located: int) -> Page:
     pg.add(*table(["body", "leg", "sentence (score.py)"],
                   [[b, v["concentration"]["leg"], v["concentration"]["sentence"]]
                    for b, v in sorted(sc["bodies"].items()) if v.get("concentration")]))
-    fut = s.gread("MATCH (a:Artifact:ResearchTask) WHERE a.artifact_id STARTS WITH '8a9a89d7' "
-                  "OR a.artifact_id STARTS WITH 'bb46ddb5' RETURN a.artifact_id AS id, "
-                  "a.state AS state, a.description AS d ORDER BY a.artifact_id DESC")
-    pg.add("", "## Roadmap items already on the graph", "")
-    for r in fut:
-        pg.add(f"* `{r['id'][:8]}` ({r['state']}):", "", f"  > {r['d']}", "")
+    fut = sorted(((aid, a) for aid, a in s.artifacts.items() if a["type"] == "ResearchTask"
+                  and aid.startswith(ROADMAP_TASKS)), reverse=True)
+    if len(fut) != len(ROADMAP_TASKS):
+        sys.exit(f"page H: {EVENTS_FILE}@{EVENTS_PIN[:12]} holds {len(fut)} of the roadmap "
+                 f"tasks {ROADMAP_TASKS}")
+    pg.add("", "## Roadmap items already on the graph", "",
+           f"Each with its state as `{EVENTS_FILE}` at commit `{EVENTS_PIN[:12]}` projects it; "
+           "an item whose state is terminal carries the reason it ended.", "")
+    for aid, a in fut:
+        pg.add(f"* `{aid[:8]}` ({a['state']}):", "", f"  > {a['props'].get('description')}", "")
+        if a["props"].get("terminal_reason"):
+            pg.add(f"  > Ended: {a['props']['terminal_reason']}", "")
     return pg
 
 
@@ -1525,10 +1570,17 @@ def render(graph) -> dict:
     pages += [page_indicator(s, n, counts) for n in s.inds]
     pages.append(page_rules(s))
     pages.append(page_d(s))
+    located = sum(1 for n in s.inds if any(
+        __import__("report_traceability").locators(n["properties"].get("evidence_raw") or "").values()))
+    # F and H read Seldon artifacts from the pinned event store, not the projection (AR-004), so
+    # they render without the graph; the order is the INDEX's row order and is kept.
     if graph is not None:
-        located = sum(1 for n in s.inds if any(
-            __import__("report_traceability").locators(n["properties"].get("evidence_raw") or "").values()))
-        pages += [page_e(s), page_f(s), page_g(s), page_h(s, located)]
+        pages.append(page_e(s))
+    pages.append(page_f(s))
+    if graph is not None:
+        pages.append(page_g(s))
+    pages.append(page_h(s, located))
+    if graph is not None:
         pages.append(page_index(s, pages, extra))
     out = {p.name: p.text() for p in pages}
     out.update(extra)
@@ -1545,7 +1597,7 @@ def graph_or_none(required: bool):
         return g
     if required:
         raise SystemExit(f"FATAL: Neo4j unreachable ({g.error}); the pages {GRAPH_PAGES} read "
-                         f"Finding reasons, digests and Results from the projection. Start the "
+                         f"Finding reasons and digests from the projection. Start the "
                          f"DBMS or pass --no-graph with --check.")
     return None
 

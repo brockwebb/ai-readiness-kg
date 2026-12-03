@@ -1,0 +1,991 @@
+# AR-004 Part C: one disposition per statement of the factory FAC-62 filing 20bf6fda
+# (cc_tasks/2026-11-27_filing_from_factory_fac62_what_the_operator_said_here_that_nothing_cites.md, committed at
+# f3ef4a311c8b). Statements parsed by docs/evidence/ar004/parse_fac62_statements.py into fac62_statements.json.
+#
+# CHECKPOINT (~/GitHub/CLAUDE.md section 15): each row is appended as it is decided, one atomic append per row;
+# a restart skips every id already present here. Re-running the same instruction is the resume.
+#
+# disposition is exactly one of (factory DN-002, F-034):
+#   restates              a need or decision this repository holds; `holds` names the record (path:line or id)
+#   superseded            by a later statement or decision of his; `superseded_by` names it
+#   need_nothing_holds    added to the record with a disposition; `need` carries the statement and disposition
+#   not_a_need_or_decision  an aside, a step already taken, a fact of the moment, or not his words; `why`
+# his_words: whether the quoted words are the operator's own (or a direct report of his ruling) rather than
+# Desktop's, CC's or a document's text about him.
+filing: 20bf6fda
+filing_file: cc_tasks/2026-11-27_filing_from_factory_fac62_what_the_operator_said_here_that_nothing_cites.md
+read_at_commit: f3ef4a311c8b10d6c4f7c28ced718302ae2cf6c1
+rows:
+- id: U-0895cb01
+  disposition: not_a_need_or_decision
+  his_words: false
+  source_read: docs/design/2026-11-04_DN-020_usafacts_three_tracks_as_the_base_document_and_the_tailoring_record.md#L91-L96
+  why: DN-020 §8 order of work written by Desktop about the operator; the step is taken (reports/figures/dn020/1-4.png,svg
+    exist, placed by scripts/dn020_documents_build.py).
+  note: DN-020 §8 is Desktop prose describing the follow-on task; the pictures are on disk in reports/figures/dn020/
+    and referenced by cc_tasks/2026-11-04_sixteen_checks_on_the_usafacts_ladder_and_the_two_audience_documents_RESULT.md.
+- id: U-bbb7b81c
+  disposition: restates
+  his_words: true
+  source_read: CLAUDE.md#L55-L64
+  holds: dixie_evidence.yaml:111 ("TO_BE_SET values are operator decisions — dixie never invents thresholds") and
+    dixie_evidence.yaml:122 ("A failed gate triggers INVESTIGATION, never retuning to pass"); docs/design_decisions.md:443
+  note: CLAUDE.md L61 summarises the standing ruling; the baseline_gate block in dixie_evidence.yaml L108-122 is
+    the record that holds it, and design_decisions.md:443 restates never-retune as standing.
+- id: U-38a9e750
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-15_DN-016_readiness_diagnostic_package_and_client_ladder.md#L1-L20
+  holds: 'DN-016 §2 ruling 2, docs/design/2026-10-15_DN-016_readiness_diagnostic_package_and_client_ladder.md:15
+    (the DN is the record; Status line 4: Operator rulings 2026-10-15); used by DN-018:78'
+  note: The quote is DN-016 ruling 2 (the client ladder), recorded as an operator ruling of 2026-10-15; DN-018 line
+    78 builds on the two kinds of user. The DN decision line is itself the holding record.
+- id: U-44af35ba
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-06_DN-013_parallelism_known_endpoints_and_prose.md#L1-L23
+  holds: DN-013-R4, docs/design/2026-10-06_DN-013_parallelism_known_endpoints_and_prose.md:21 (the DN is the record);
+    CLAUDE.md:125,136-137 (suite tiers, xdist, gate-fast/gate-full daily on main)
+  note: The quote is DN-013 ruling R4, written from the operator objections of 2026-10-06 (L3). It is implemented
+    by cc_tasks/2026-10-07_parallel_hosts_and_fast_gate.md (RESULT exists) and stated as standing rule in CLAUDE.md
+    Suite tiers L125-137.
+- id: U-2effdf03
+  disposition: not_a_need_or_decision
+  his_words: false
+  source_read: docs/design/2026-10-15_DN-016_readiness_diagnostic_package_and_client_ladder.md#L80-L82
+  why: DN-016 §5 Out of scope is the note author scoping the package, not an operator ruling; it defers work to
+    whenever he schedules it and commits to nothing.
+  note: Line 82 sits under §5 Out of scope, after the §2 Rulings section (lines 12-19) that carries his rulings;
+    it is the document scoping itself.
+- id: U-097169e3
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-15_DN-016_readiness_diagnostic_package_and_client_ladder.md#L12-L20
+  holds: DN-016 §2 ruling 3, docs/design/2026-10-15_DN-016_readiness_diagnostic_package_and_client_ladder.md:16
+    (the DN is the record); implemented by cc_tasks/2026-10-15_readiness_diagnostic_package.md:47 (rung-two listing,
+    ruling 3)
+  note: DN-016 ruling 3, an operator ruling of 2026-10-15 (line 4); the package task at line 47 implements the specify-now
+    half by listing rung-two surfaces only, with no measured rung-two result.
+- id: U-6af7fb70
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-15_DN-016_readiness_diagnostic_package_and_client_ladder.md#L12-L20
+  holds: 'DN-016 §2 ruling 5, docs/design/2026-10-15_DN-016_readiness_diagnostic_package_and_client_ladder.md:18
+    (the DN is the record); implemented by cc_tasks/2026-10-15_readiness_diagnostic_package.md:68-76 (Part D, ruling
+    5: .docx and .pptx from one build script)'
+  note: DN-016 ruling 5 is the operator ruling of 2026-10-15; the package task Part D (line 68, ruling 5) builds
+    READINESS_DIAGNOSTIC.docx and .pptx from one script.
+- id: U-2dec241c
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-11-04_DN-020_usafacts_three_tracks_as_the_base_document_and_the_tailoring_record.md#L72-L74
+  holds: DN-020 §5 (docs/design/2026-11-04_DN-020_usafacts_three_tracks_as_the_base_document_and_the_tailoring_record.md:74)
+    — the DN is the record of the operator direction of 2026-11-03
+  note: DN-020 §5 is titled Out of scope, by the operator direction of 2026-11-03 and carries this line verbatim;
+    the statement is the DN decision line, so the DN holds it.
+- id: U-4e9b1451
+  disposition: superseded
+  his_words: true
+  source_read: handoffs/2026-11-02_dn018_dn019_landed_v1_v2_built_v3_running.md#L70-L76
+  superseded_by: DN-020 §5 (docs/design/2026-11-04_DN-020_usafacts_three_tracks_as_the_base_document_and_the_tailoring_record.md:74),
+    operator direction of 2026-11-03
+  note: The handoff reports the operator raising construct validity of the sixteen checks on 2026-11-02; a day later
+    he directed no new checks, no re-runs and no construct-validity review (DN-020 §5), so the review was ruled
+    out of scope.
+- id: U-743147bc
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-04_DN-011_dcat_us_3_intake.md#L22-L32
+  holds: DN-011-R2, docs/design/2026-10-04_DN-011_dcat_us_3_intake.md:26-27 (the DN is the record); docs/design_decisions.md:20
+    DD-003 and CLAUDE.md:43 (manifest is the only gate into the corpus)
+  note: DN-011-R2 is marked (operator, 2026-10-04). The dated part (before Thursday 2026-10-08) was executed by
+    cc_tasks/2026-10-04_DCAT-002_dcat_us_3_intake_and_g4_RESULT.md; the standing part, admission only through the
+    machinery with no hand-edited manifest, is DD-003.
+- id: U-9dac2ec4
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-14_DN-014_ADDENDUM_01_grid_page_two.md#L1-L36
+  holds: 'DN-014 ADDENDUM 01 §4 (docs/design/2026-10-14_DN-014_ADDENDUM_01_grid_page_two.md:36, the DN is the record;
+    Decided by: the operator, L5); implemented by cc_tasks/2026-10-14_executive_summary_v3_grid.md:43'
+  note: 'The addendum is the operator decision record (L5 "Decided by: the operator"); v3 grid task Part C line
+    43 carries "at most three sentences per section; direct register" into the build.'
+- id: U-ba00c049
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-11-04_DN-020_usafacts_three_tracks_as_the_base_document_and_the_tailoring_record.md#L1-L14
+  holds: 'DN-020 §0 items 2-3 (docs/design/2026-11-04_DN-020_usafacts_three_tracks_as_the_base_document_and_the_tailoring_record.md:12-13:
+    nothing is re-run; every departure is a recorded tailoring) and §5 L74'
+  note: L6 reports the operator direction; DN-020 §0 bottom line turns it into the decisions (re-parenting only,
+    cycle of record unchanged; tailoring per ISO/IEC/IEEE 15288 Annex A), so the DN is the record.
+- id: U-c14b2a52
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-11-04_DN-020_usafacts_three_tracks_as_the_base_document_and_the_tailoring_record.md#L26-L30
+  holds: DN-020 §1 (docs/design/2026-11-04_DN-020_usafacts_three_tracks_as_the_base_document_and_the_tailoring_record.md:28)
+    — the DN is the record that adopts the reading
+  note: DN-020 L28 records the operator reading of slide 16 vs slide 19 (Context I = documentation written for people)
+    and states the note follows it; the DN decision line is the holder.
+- id: U-386cd2b1
+  disposition: restates
+  his_words: true
+  source_read: handoffs/2026-11-02_dn018_dn019_landed_v1_v2_built_v3_running.md#L70-L76
+  holds: 'DN-020 tailoring T1 (docs/design/2026-11-04_DN-020_usafacts_three_tracks_as_the_base_document_and_the_tailoring_record.md:47:
+    data.gov is a check or the entry point: USAFacts put it before the ladder, and so does the diagnostic)'
+  note: The handoff reports the question the operator raised 2026-11-02; DN-020 T1 answers it explicitly (data.gov
+    is a prerequisite before the ladder, tested via the agency inventory check).
+- id: U-7f6d8aed
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-04_DN-011_dcat_us_3_intake_ADDENDUM_01.md#L1-L37
+  holds: DN-011-R6, docs/design/2026-10-04_DN-011_dcat_us_3_intake_ADDENDUM_01.md:17-37 (the addendum is the record);
+    implemented by cc_tasks/2026-10-07_DCAT-004_v2_plain_language_brief_and_verdict.md (RESULT exists)
+  note: The addendum was written at the operator direction and says he named the five outcomes before any was looked
+    for (L3, L11-12); the quote is the heading of its decision R6, so the addendum is the holding record.
+- id: U-86a39d21
+  disposition: superseded
+  his_words: true
+  source_read: docs/design/2026-09-22_DN-008_operator_rulings_and_brief_destination.md#L5-L12
+  superseded_by: docs/design/2026-10-02_DN-009_deck_rejected_evidence_map_first.md:5,17 (Supersedes DN-008 §1.2;
+    decision 1 Destination)
+  note: 'The parked-debt clause is the second sentence of DN-008 ruling 2 (the brief as destination). DN-009 (2026-10-02)
+    supersedes DN-008 §1.2 whole: the deck was rejected and the destination became evidence map, summary, brief,
+    report, so the debt rule keyed to the deck lapses with it.'
+- id: U-99db8aac
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-09-22_DN-008_operator_rulings_and_brief_destination.md#L1-L12
+  holds: DN-008 §1 ruling 1, docs/design/2026-09-22_DN-008_operator_rulings_and_brief_destination.md:9 (the DN is
+    the decision record; it also supersedes DN-007:19 hosted-endpoint line per DN-008:5)
+  note: The statement IS DN-008 ruling 1, recorded as an operator ruling. grep of docs/design for hosting/off the
+    laptop finds no later note reopening it.
+- id: U-e2014639
+  disposition: superseded
+  his_words: false
+  source_read: handoffs/2026-09-20_dispatcher_week_framework_complete.md#L160-L170
+  superseded_by: docs/design/2026-09-22_DN-008_operator_rulings_and_brief_destination.md:9 (ruling 1; DN-008:5 supersedes
+    DN-007:19)
+  note: 'Desktop handoff resume instruction naming hosting the MCP as the operator open item. Two days later DN-008
+    ruling 1 closed it: the MCP stays local, hosting not pursued, closed not deferred.'
+- id: U-e358589e
+  disposition: superseded
+  his_words: true
+  source_read: handoffs/2026-09-22_framework_frozen_brief_pack_generated.md#L26-L36
+  superseded_by: docs/design/2026-10-02_DN-009_deck_rejected_evidence_map_first.md:5,17
+  note: 'Handoff lists ResearchTask 5f1bf9f0 title reporting the operator ruling of 2026-09-21 (chaptered ~100-slide
+    deck). DN-009 supersedes DN-008 §1.2: the operator rejected the deck on 2026-10-02 and set four documents (evidence
+    map first) as destination.'
+- id: U-9b8b6ade
+  disposition: superseded
+  his_words: true
+  source_read: docs/design/2026-09-22_DN-008_operator_rulings_and_brief_destination.md#L5-L12
+  superseded_by: docs/design/2026-10-02_DN-009_deck_rejected_evidence_map_first.md:5,17
+  note: DN-008 ruling 2 (deck as destination). DN-009 header line 5 supersedes DN-008 §1.2 explicitly; decision
+    1 replaces the deck with evidence map, one-page summary, brief and report.
+- id: U-9a74c776
+  disposition: need_nothing_holds
+  his_words: true
+  source_read: handoffs/2026-11-02_dn018_dn019_landed_v1_v2_built_v3_running.md#L70-L76
+  need:
+    statement: Every reader-facing product is reviewed as built (the rendered artifact, not its spec) and every
+      sentence in it must carry content, with no authoring games.
+    disposition: undecided
+  note: Handoff L75 reports the operator saying this 2026-11-02. DN-020 §10 (L98-100) applied a read-back of built
+    documents once, but no DN, DD, CLAUDE.md rule or test holds it as a standing review standard (grep for every
+    sentence / authoring games / as built found none).
+  recorded_as: STR-001 (SRS_Requirement, docs/se/strs.md; seldon req add, disposition undecided)
+- id: U-d6c27404
+  disposition: not_a_need_or_decision
+  his_words: false
+  source_read: handoffs/2026-09-10_thread_close_harness_v5_rejudge_dispatched.md#L47-L59
+  why: Desktop handoff listing an item for the operator (read the L0 PDF once bceb85f5 reports); a dated one-off
+    instruction to a spent thread, not his words.
+  note: Line 56 sits under §6 Operator items, written by Desktop in the third person (it goes out under his name);
+    the read was tied to task bceb85f5 reporting in September 2026.
+- id: U-e2e73f98
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-15_DN-015_instrument_specification.md#L1-L17
+  holds: 'cc_tasks/2026-10-15_instrument_specification_audit.md:18-20 (The operator standard, verbatim intent: every
+    check is a hypothesis, four questions in order); DN-015 §1 is the decision record'
+  note: DN-015 line 4 says it is decided under the operator standard of 2026-10-15 quoted in the audit task; that
+    task lines 18-20 quote the standard, and DN-019 line 5 cites it again. DN-015 line 10 is a direct report of
+    his standard.
+- id: U-69bcf3f3
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-15_DN-016_readiness_diagnostic_package_and_client_ladder.md#L12-L20
+  holds: DN-016 §2 ruling 1, docs/design/2026-10-15_DN-016_readiness_diagnostic_package_and_client_ladder.md:14
+    (the DN is the record); implemented by cc_tasks/2026-10-15_readiness_diagnostic_package.md:45 (Vocabulary, ruling
+    1); DN-020:52 says DN-016 governs vocabulary
+  note: DN-016 ruling 1 is an operator ruling of 2026-10-15; the package task Part B step 1 implements it with a
+    vocabulary test, and DN-020 T6 (line 52) keeps DN-016 governing.
+- id: U-382b8276
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-15_DN-016_readiness_diagnostic_package_and_client_ladder.md#L12-L20
+  holds: 'DN-016 §2 ruling 4, docs/design/2026-10-15_DN-016_readiness_diagnostic_package_and_client_ladder.md:17
+    (the DN is the record); implemented by cc_tasks/2026-10-15_readiness_diagnostic_package.md:33-35 (Part A, DN-016
+    ruling 4: entries written to MeasurementSpec via framework_writeback.save)'
+  note: DN-016 ruling 4 (operator ruling 2026-10-15); the package task Part A writes each RULE-*.yaml field to its
+    MeasurementSpec, keeping YAML as authoring surface and the graph as the answerer.
+- id: U-9b10046d
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-15_DN-016_readiness_diagnostic_package_and_client_ladder.md#L12-L20
+  holds: DN-016 §2 ruling 6, docs/design/2026-10-15_DN-016_readiness_diagnostic_package_and_client_ladder.md:19
+    (the DN is the record); implemented by cc_tasks/2026-10-15_readiness_diagnostic_package.md:53-59 (Part C, the
+    hostile reading, ruling 6)
+  note: DN-016 ruling 6 (operator ruling 2026-10-15); the package task Part C runs the hostile reader per entry
+    with rewrites and records objections in the RESULT (line 89).
+- id: U-b175a03d
+  disposition: superseded
+  his_words: true
+  source_read: handoffs/2026-09-10_thread_close_harness_v5_rejudge_dispatched.md#L25-L39
+  superseded_by: DN-005 (docs/design/2026-09-15_DN-005_reorientation_the_framework_is_the_goal.md:3,13-14)
+  note: 'Row 10 records the operator instruction of 2026-09-09 fencing scope to the L0 path (also held at docs/design/2026-09-08_l0_product_shape.md:22
+    and cited in DN-001:8). DN-005, written at his direction on 2026-09-15, replaced the L0-centred framing: the
+    framework is the goal and L0 is one level, so work off the L0 path is no longer fenced as future research.'
+- id: U-dcf6b00f
+  disposition: superseded
+  his_words: true
+  source_read: handoffs/2026-09-07_scan_run_dispatched.md#L11-L15
+  superseded_by: cc_tasks/2026-10-15_triage_open_proposals_RESULT.md:26 (37476f34 er_research_resumes set FUTURE;
+    trigger "DD-049 §3 freeze lifts after the Sept–Jan cycle")
+  note: Line 13 sits under "Priority (operator, 2026-09-06)"; ER debt scheduling itself is DD-049 §3 (docs/design_decisions.md:869).
+    The resume trigger changed from "after report-draft" to the freeze lifting after the Sept-Jan cycle in the 2026-10-15
+    triage.
+- id: U-211533e7
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-11-02_DN-019_measurement_view_and_the_view_ladder.md#L1-L14
+  holds: 'DN-019 §1 Ruling (docs/design/2026-11-02_DN-019_measurement_view_and_the_view_ladder.md:10-12: every check
+    renders as a measurement specification; a ladder of four views) — the DN is the record answering the operator
+    reading'
+  note: DN-019 L6 names the operator 2026-11-02 reading as the question; its §1 ruling (measurement spec after ISO/IEC/IEEE
+    15939, view ladder V0-V3) holds both halves of the need.
+- id: U-4ca5db76
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-11-02_DN-019_measurement_view_and_the_view_ladder.md#L44-L50
+  holds: 'DN-020 §7 (docs/design/2026-11-04_DN-020_usafacts_three_tracks_as_the_base_document_and_the_tailoring_record.md:80:
+    pictures generated outside the repository with an image model, the operator choice, currently Google Nano Banana
+    2)'
+  note: DN-019 §4 V0 row reports the operator intention; DN-020 §7 carries it as a decision with the four prompts,
+    and the generated pictures are on disk at reports/figures/dn020/1-4.png.
+- id: U-bc73ff7b
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-09-22_DN-008_operator_rulings_and_brief_destination.md#L5-L15
+  holds: DN-008 §1 ruling 5, docs/design/2026-09-22_DN-008_operator_rulings_and_brief_destination.md:13; enforced
+    by tests/test_g4_resourcing_reissue.py:277 (test_g4_is_narrowed_to_the_measured_claim, cc_tasks/2026-09-21_g4_narrowed.md)
+  note: The statement is DN-008 ruling 5 itself and a test enforces the narrowing. DN-011-R3 (docs/design/2026-10-04_DN-011_dcat_us_3_intake.md:51)
+    later brings G4 current to DCAT-US 3.0 but keeps the same issuing-authority-in-DCAT-fields scope, so it refines
+    rather than supersedes.
+- id: U-2d696d5b
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-09-22_DN-008_operator_rulings_and_brief_destination.md#L5-L15
+  holds: DN-008 §1 ruling 6, docs/design/2026-09-22_DN-008_operator_rulings_and_brief_destination.md:14; enforced
+    by tests/test_g4_resourcing_reissue.py:78 (test_no_published_builder_reads_the_clock) and :201 (two builds a
+    day apart byte-identical)
+  note: The statement is DN-008 ruling 6; tests/test_g4_resourcing_reissue.py lines 1-10 state the same rule and
+    its incident, and two tests enforce it.
+- id: U-f5192f15
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-09-22_DN-008_operator_rulings_and_brief_destination.md#L5-L15
+  holds: DN-008 §1 ruling 7, docs/design/2026-09-22_DN-008_operator_rulings_and_brief_destination.md:15; implemented
+    by cc_tasks/2026-09-19_seldon_hygiene_superseded_cadence_after.md:27 (decision 1, decided_not_drifted predicate)
+  note: DN-008 ruling 7 records it; the hygiene task decision 1 defines a stale artifact whose superseded_by resolves
+    to a live artifact as decided, alongside the DD-066 withdrawn exemption (task line 17).
+- id: U-c4d35928
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-14_DN-014_ADDENDUM_01_grid_page_two.md#L11-L22
+  holds: 'DN-014 ADDENDUM 01 §2 (docs/design/2026-10-14_DN-014_ADDENDUM_01_grid_page_two.md:13,22, the DN is the
+    record; Decided by: the operator, L5); implemented by cc_tasks/2026-10-14_executive_summary_v3_grid.md:35,39'
+  note: The addendum is the operator decision record; the v3 grid task builds page two as the grid only and checks
+    that no digit appears on page two outside row labels and footnote date. DN-014 ADDENDUM 02 (L4,L10) later made
+    page two the instrument table plus grid but did not restore the old table or counts.
+- id: U-08c42efd
+  disposition: superseded
+  his_words: true
+  source_read: docs/design/2026-10-14_DN-014_ADDENDUM_01_grid_page_two.md#L17
+  superseded_by: DN-015 §6 (docs/design/2026-10-15_DN-015_instrument_specification.md:52-61), with DN-014 ADDENDUM
+    02 (docs/design/2026-10-15_DN-014_ADDENDUM_02_page_two_is_the_instrument.md:4-5)
+  note: 'DN-015 §6 explicitly amends ADDENDUM 01 §2 "Cells: one of three marks": the cell now has four states, adding
+    could-not-measure (VPAT Not Evaluated, WCAG-EM), so the three-state VPAT form no longer governs.'
+- id: U-73f5cd4e
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-21_DN-018_si_readiness_is_fcsm_accessibility_for_a_machine_user.md#L1-L18
+  holds: 'DN-018 §1 consequence 1 (docs/design/2026-10-21_DN-018_si_readiness_is_fcsm_accessibility_for_a_machine_user.md:14)
+    — the DN is the ruling record, grounded in the operator rule of 2026-10-11 (L6: definitions are never made up
+    in conversation)'
+  note: The statement is DN-018 ruling line itself; DN-020 later re-parents the checks onto USAFacts tracks but
+    supersedes only DN-018 §2 parenting, not the FCSM 20-04 definition rule.
+- id: U-3e628af4
+  disposition: restates
+  his_words: false
+  source_read: docs/design/2026-10-21_DN-018_si_readiness_is_fcsm_accessibility_for_a_machine_user.md#L10-L18
+  holds: DN-018 §1 consequence 2 and §8 task 1 (docs/design/2026-10-21_DN-018_si_readiness_is_fcsm_accessibility_for_a_machine_user.md:15,
+    :90); implemented by cc_tasks/2026-10-21_fcsm_concern_edges_and_sixteen_checks_one_pager_RESULT_02.md and enforced
+    by tests/test_fcsm_concerns.py
+  note: A design mechanism of the DN ruling (Desktop text, not his words); the serves_fcsm_concern edges are in
+    framework/ai_readiness_framework.json and tested.
+- id: U-53937004
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-14_DN-014_ADDENDUM_01_grid_page_two.md#L32
+  holds: reports/summary/text_check.yaml:24,27 (tier_letter_pattern, rule_code_pattern, citing DN-014 ADDENDUM 01
+    §3) and :19 indicator_code_pattern; ordered by cc_tasks/2026-10-14_executive_summary_v3_grid.md:45
+  note: The text check word list read by scripts/summary_text_check.py carries the tier letters M/O/D and rule codes
+    with a comment naming DN-014 ADDENDUM 01 §3; v3 task Part C check line 45 required it.
+- id: U-4edcdb1b
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-14_DN-014_ADDENDUM_01_grid_page_two.md#L32
+  holds: DN-014 ADDENDUM 01 §3 (docs/design/2026-10-14_DN-014_ADDENDUM_01_grid_page_two.md:32, the DN is the record);
+    implemented by cc_tasks/2026-10-14_executive_summary_v3_grid.md:43,46
+  note: The v3 grid task adds the fifth reader question (name every term a CIO new to SI would not know; a term
+    named in two rounds is replaced) to Fable rounds and makes it a judgment check at line 46.
+- id: U-b36524c0
+  disposition: superseded
+  his_words: true
+  source_read: handoffs/2026-09-08_scan_frame_fss_dispatched.md#L16-L18
+  superseded_by: DD-059, docs/design_decisions.md:1054-1062 (every surface is declared rather than derived)
+  note: 'The handoff records his frame decision (L16, operator, this session) that surface selection is a pre-registered
+    rule; cc_tasks/2026-09-08_scan_frame_fss.md:28-33 built it, and DD-059 the same day replaced it: three selection
+    rules were built and all failed, so products and entry points come from the operator declared cycle-1 list.'
+- id: U-32558bcc
+  disposition: restates
+  his_words: true
+  source_read: handoffs/2026-09-08_scan_frame_fss_dispatched.md#L16-L18
+  holds: 'cc_tasks/2026-09-08_scan_frame_fss.md:13 (Unit of analysis: the surface. Agencies group surfaces. No agency
+    score, no ranking.); DD-059 per cc_tasks/2026-09-08_scan_frame_fss_RESULT.md:89-91'
+  note: The handoff L16-18 is a direct report of his frame decision. The task file that implements it states it
+    verbatim at L13, and its RESULT records DD-059 as carrying unit of analysis the surface; DD-031 (docs/design_decisions.md:517-519)
+    had already ruled out a naked cross-agency ranking.
+- id: U-c5da5e78
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-21_DN-018_si_readiness_is_fcsm_accessibility_for_a_machine_user.md#L10-L18
+  holds: DN-018 §1 consequence 3 (docs/design/2026-10-21_DN-018_si_readiness_is_fcsm_accessibility_for_a_machine_user.md:16)
+    — the DN is the ruling record, resting on the operator own crosswalk (§3)
+  note: The statement is the DN-018 ruling line; DN-020 superseded only DN-018 §2 four-criteria parenting (DN-020
+    L4), and DN-020 T4 still places TEVV/NIST AI RMF outside the web checks, consistent with this.
+- id: U-eb44cdea
+  disposition: not_a_need_or_decision
+  his_words: false
+  source_read: docs/design/2026-10-21_DN-018_si_readiness_is_fcsm_accessibility_for_a_machine_user.md#L84-L88
+  why: DN-018 §7 prose noting an external coordination item for the operator with a colleague; a note so sessions
+    do not treat an absent citation as a miss, not a project need or decision.
+  note: DN-018 §7 (Desktop text) records that the operator reported a colleague drafting an FCSM-to-RMF paper; whether
+    the papers cite each other is his outside coordination, nothing on disk for the repo to hold.
+- id: U-d8b0ea97
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-14_DN-014_ADDENDUM_01_grid_page_two.md#L38-L40
+  holds: cc_tasks/2026-10-14_usafacts_note.md:6,29 (implements DN-014 ADDENDUM 01 §5); built per cc_tasks/2026-10-14_usafacts_note_RESULT.md:9
+    (reports/summary/USAFACTS_NOTE.md + .pdf)
+  note: 'The commitment was registered as its own task and built: the RESULT reports a 3-paragraph, 2-page note
+    citing the USAFacts Detailed User Guide, with 0 text-check findings; reports/summary/USAFACTS_NOTE.md exists
+    in the tree.'
+- id: U-e278d75e
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-14_DN-014_ADDENDUM_01_grid_page_two.md#L42-L45
+  holds: 'cc_tasks/2026-10-15_triage_open_proposals_RESULT.md:30 (proposal 02b0a741 "waffle" held FUTURE, trigger:
+    the operator schedules)'
+  note: DN-014 ADDENDUM 01 §6 parks it as an unscheduled future task; the 2026-10-15 triage holds it as a FUTURE
+    ResearchTask with the operator-scheduling trigger, matching the parked status.
+- id: U-e07aa4be
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-14_DN-014_ADDENDUM_01_grid_page_two.md#L42-L45
+  holds: 'cc_tasks/2026-10-15_triage_open_proposals_RESULT.md:30 (proposal 535d7279 "explorer" held FUTURE, trigger:
+    the operator schedules)'
+  note: DN-014 ADDENDUM 01 §6 parks the interactive grid explorer as unscheduled; the 2026-10-15 triage holds it
+    as a FUTURE ResearchTask awaiting operator scheduling.
+- id: U-7fd8429f
+  disposition: superseded
+  his_words: true
+  source_read: docs/design/2026-10-14_DN-014_ADDENDUM_01_grid_page_two.md#L1-L6,L30-L40
+  superseded_by: DN-018 §1 consequence 1 and §8 item 2 (docs/design/2026-10-21_DN-018_si_readiness_is_fcsm_accessibility_for_a_machine_user.md:14,
+    :93)
+  note: DN-014 ADDENDUM 01 §4 (decided by the operator 2026-10-14) removed the page-one definition; DN-018 (2026-10-21)
+    puts a page-one definition of SI readiness back on the executive summary and every later rendered material,
+    citing FCSM 20-04 rather than a project definition.
+- id: U-cc4fbc5b
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-09-19_DN-007_operator_rulings_and_state.md#L5-L12
+  holds: 'docs/design/2026-09-15_DN-006_standing_dispatcher_ADDENDUM_07.md:17 (decision 8 amended: no schedule,
+    dispatch.cadence []); seldon.yaml:183-187 (cadence: [] with the operator-ruling comment); DN-007 §1 ruling 3
+    is also the record'
+  note: 'DN-007 ruling 3 restates the 2026-09-18 ruling enacted by DN-006 ADDENDUM_07 and cc_tasks/2026-09-18_cadence_off.md;
+    seldon.yaml still carries cadence: [] with dispatch enabled.'
+- id: U-8464bedc
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-09-15_DN-006_standing_dispatcher_ADDENDUM_07.md#L1-L24
+  holds: DN-006 ADDENDUM_07 decision 8 (docs/design/2026-09-15_DN-006_standing_dispatcher_ADDENDUM_07.md:17, the
+    addendum is the record); also docs/design/2026-09-19_DN-007_operator_rulings_and_state.md:11 and seldon.yaml:187
+  note: 'The addendum was written by the implementing task from the operator ruling of 2026-09-18 (lines 4-7), so
+    it is a direct report of his ruling; DN-007 ruling 3 restates it and seldon.yaml holds cadence: [].'
+- id: U-ed8e4a21
+  disposition: restates
+  his_words: true
+  source_read: handoffs/2026-09-07_hygiene_and_harness_v3_dispatched.md#L2-L12
+  holds: CLAUDE.md:140 (## Desktop session protocol (operator-ordered, 2026-09-07))
+  note: The handoff line points at the operator-ordered protocol; CLAUDE.md section at line 140 holds it (resume
+    line, OODA loop, handoff rule). The statement is a pointer to that order, reported as his.
+- id: U-0d3d8c6b
+  disposition: restates
+  his_words: true
+  source_read: handoffs/2026-09-02_sensor_layer_and_june_consolidation.md#L6-L16
+  holds: CLAUDE.md:74 (## CC dispatch protocol (operator-ordered, 2026-09-01))
+  note: The handoff reports the operator order that added the CC dispatch protocol; CLAUDE.md section at line 74
+    holds it, later extended by DN-006 (dispatcher).
+- id: U-60cb1d01
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-09-19_DN-007_operator_rulings_and_state.md#L5-L12
+  holds: 'docs/design/2026-09-15_DN-005_reorientation_the_framework_is_the_goal_ADDENDUM_03.md:57-59 (every band
+    source is a document locator or a notional: marker naming its class); DN-007 §1 ruling 2 is also the record'
+  note: DN-007 ruling 2 (line 10) records the ruling and supersedes the pending-band table as an ask (line 5); DN-005
+    ADDENDUM_03 §5 holds the notional technique-class band rule enforced by a test.
+- id: U-b1865ccf
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-09-19_DN-007_operator_rulings_and_state.md#L5-L12
+  holds: 'CLAUDE.md:86 (Network header is none or allowlist: ...; a declared budget audited by a log, like Spend);
+    docs/design/2026-09-15_DN-006_standing_dispatcher_ADDENDUM_05.md:19-20 (grammar table)'
+  note: 'DN-007 ruling 4 supersedes DN-006 c5 binary Network: none; DN-006 ADDENDUM_05 and CLAUDE.md line 86 hold
+    the allowlist grammar and the fetch-log enforcement.'
+- id: U-e1bc3a64
+  disposition: restates
+  his_words: true
+  source_read: handoffs/2026-10-09_dcat_brief_shipped_budget_hold.md#L83-L90
+  holds: DN-020 §6 item 2, Working-group explainer (docs/design/2026-11-04_DN-020_usafacts_three_tracks_as_the_base_document_and_the_tailoring_record.md:81);
+    built as reports/dn020/SI_Readiness_Working_Group_Explainer.pdf (task ec1112d3, amended DN-020 §10)
+  note: The 2026-10-09 handoff reports the operator asking for a short framework explainer, none existing then;
+    DN-020 §6 decides a 4-6 page lay-reader explainer built from the record, and it exists in reports/dn020/.
+- id: U-f18f3824
+  disposition: superseded
+  his_words: true
+  source_read: docs/design/2026-10-14_DN-014_ADDENDUM_01_grid_page_two.md#L1-L22
+  superseded_by: docs/design/2026-10-15_DN-014_ADDENDUM_02_page_two_is_the_instrument.md:4-12 (page two is the instrument
+    table, with the agency grid beneath it); DN-015 line 6 amends ADDENDUM 01 §2 on which checks and three states
+    to four
+  note: ADDENDUM 01 (decided by the operator, line 5) made page two one grid and nothing else; ADDENDUM 02 (2026-10-15,
+    Desktop on grounding, operator may override by ADDENDUM 03, not overridden) governs page two and adds the instrument
+    table above the grid.
+- id: U-c7b24da2
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-14_DN-014_ADDENDUM_01_grid_page_two.md#L5-L22
+  holds: DN-014 ADDENDUM 01 §2, docs/design/2026-10-14_DN-014_ADDENDUM_01_grid_page_two.md:13-22 (no counts, plain
+    six-word names, the Census row and per-check counts leave the document)
+  note: 'Line 9 reports the operator reading of the v2 table; the same addendum §2 (lines 13-22), decided by the
+    operator (line 5), is the record that answers each complaint: plain names, no counts, the singled-out publisher
+    row removed.'
+- id: U-bd972622
+  disposition: restates
+  his_words: true
+  source_read: handoffs/2026-09-15_thread_close_l0_shipped_rejudgements_on_log.md#L206-L214
+  holds: 'DN-005 §1 (docs/design/2026-09-15_DN-005_reorientation_the_framework_is_the_goal.md:11: a way to rate
+    and score, quantitatively and qualitatively ...) and CLAUDE.md What this is (The goal is the framework)'
+  note: The handoff ADDENDUM was authored at the operator direction 2026-09-15 and states the goal; DN-005 §1, written
+    the same day, is the standing record, and CLAUDE.md cites it as the map every task reads.
+- id: U-bce002a4
+  disposition: restates
+  his_words: true
+  source_read: handoffs/2026-10-12_executive_summary_brief_dn014_stop_held.md#L13-L15
+  holds: docs/design/2026-10-12_DN-014_executive_summary_brief.md:4 (accepted by the operator as writer input) and
+    :46 (No section on how it was written); DN-014 §1 line 9 opens with the plain purpose (the definition)
+  note: 'The handoff one-liner reports his rejection of the concise report; DN-014, accepted by him 2026-10-11/12,
+    holds the remedy: purpose/definition first, two pages, no section on how it was written.'
+- id: U-815cf692
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-06_DN-013_parallelism_known_endpoints_and_prose.md#L25-L33
+  holds: docs/design/2026-10-02_DN-009_deck_rejected_evidence_map_first.md:9 (operator read the deck on 2026-10-02
+    and could not extract a story; his verdict stands); prose remedy in DN-013-R5/R6 lines 29-31
+  note: DN-013 line 27 is Desktop defect text reporting his 2026-10-02 rejection; the rejection itself is recorded
+    as his verdict in DN-009 §1 line 9, and the prose requirement it implies is held by DN-013-R5/R6.
+- id: U-1eb17ffa
+  disposition: superseded
+  his_words: true
+  source_read: docs/design/2026-10-06_DN-013_parallelism_known_endpoints_and_prose.md#L25-L33
+  superseded_by: docs/design/2026-10-12_DN-014_executive_summary_brief.md:4-5 (accepted by the operator as the writer
+    input; wording of the summary is the writer, Opus 4.8; supersedes DN-013-R5/R6 where they conflict)
+  note: DN-013-R5 had the operator write the summary himself; DN-014 (2026-10-12) gave a model writer the summary
+    against his brief, and DN-014 line 5 states it supersedes R5/R6 where they conflict.
+- id: U-97e645f2
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-02_DN-009_deck_rejected_evidence_map_first.md#L15-L19
+  holds: 'DN-009 decision 2, docs/design/2026-10-02_DN-009_deck_rejected_evidence_map_first.md:19 (the DN is the
+    record, status line 4: operator decisions 2026-10-02); followed by DN-014:79-80; enforced by tests/test_evidence_map.py:5,71
+    over docs/evidence/claims.yaml'
+  note: DN-009 d2 is his recorded decision; DN-014 line 79 says the brief follows DN-009 (evidence map comes first),
+    and tests/test_evidence_map.py checks docs/evidence/claims.yaml (which exists) against the record.
+- id: U-7f2b6975
+  disposition: not_a_need_or_decision
+  his_words: false
+  source_read: docs/design/2026-10-02_DN-010_value_effort_matrix_decision_support.md#L21-L27
+  why: DN-010 §4 Where it lands is Desktop landing plan, and the one-page summary it lets draw a table was dropped
+    by DN-013-R5 and replaced by DN-014 page two (ADDENDUM 01/02), so nothing is left to hold.
+  note: DN-010 status line 4 records the operator decision in §1; §4 line 27 is the note author placing it. DN-013
+    line 29 drops the one-page summary, and DN-014 ADDENDUM 01 line 13 forbids any other table on page two.
+- id: U-66040391
+  disposition: not_a_need_or_decision
+  his_words: false
+  source_read: handoffs/2026-10-02_deck_rejected_evidence_map_tasks_registered.md#L1-L15
+  why: 'A step already taken: a generated handoff one-liner logging that the deck was rejected and three tasks were
+    registered; the rejection itself is recorded as his verdict in DN-009 line 9.'
+  note: The handoff is Desktop authored (line 4, line 9 says only the summary is authored); the registrations a2819dd7,
+    56e5accb, d7de07b2 are completed actions, and the decision is held in DN-009 §1-2.
+- id: U-64ce6a7b
+  disposition: superseded
+  his_words: true
+  source_read: docs/design/2026-10-02_DN-009_deck_rejected_evidence_map_first.md#L15-L17
+  superseded_by: 'docs/design/2026-10-06_DN-013_parallelism_known_endpoints_and_prose.md:29 (DN-013-R5: the operator
+    writes the summary himself; nothing is dictated; amends DN-009 d1), then docs/design/2026-10-12_DN-014_executive_summary_brief.md:4-5
+    (a writer authors the summary against his accepted brief)'
+  note: DN-009 d1 had him dictate the summary; DN-013-R5 replaced dictation with him writing it, and DN-014 then
+    gave the wording to a model writer against his brief.
+- id: U-1a5143d1
+  disposition: superseded
+  his_words: true
+  source_read: docs/design/2026-10-02_DN-009_deck_rejected_evidence_map_first.md#L15-L17
+  superseded_by: 'docs/design/2026-10-06_DN-013_parallelism_known_endpoints_and_prose.md:29 (DN-013-R5 amends DN-009
+    d1: keeps the evidence map and the report, drops the one-page summary and the four-to-six page brief) and docs/design/2026-10-12_DN-014_executive_summary_brief.md:46
+    (a two-page executive summary)'
+  note: The four-document destination of DN-009 d1 was cut to map plus report by DN-013-R5, and DN-014 then set
+    a two-page executive summary; only the evidence map first (d2) survives.
+- id: U-78ee2211
+  disposition: restates
+  his_words: true
+  source_read: handoffs/2026-10-12_executive_summary_brief_dn014_stop_held.md#L13-L15
+  holds: DN-014 (docs/design/2026-10-12_DN-014_executive_summary_brief.md:4 status accepted by the operator; :63
+    §9 authoring)
+  note: The handoff line reports his acceptance of the brief; DN-014 is the decision record it names, carrying the
+    acceptance at L4 and Opus 4.8 author / Fable 5.1 reviewer at L63.
+- id: U-6b1e0cc9
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-12_DN-014_executive_summary_brief.md#L61-L63
+  holds: DN-014 §9 (docs/design/2026-10-12_DN-014_executive_summary_brief.md:63, the DN is the record); applied
+    as roles in cc_tasks/2026-10-14_executive_summary_v3_grid.md:12-13 and served as claude-opus-4-8 author / claude-fable-5-1
+    judge per cc_tasks/2026-10-14_usafacts_note_RESULT.md:3
+  note: DN-014 §9 is the operator-accepted decision line; the follow-on summary tasks run the session as role author
+    with Fable reading as role judge, and the USAFacts RESULT records the served models.
+- id: U-53526ac6
+  disposition: not_a_need_or_decision
+  his_words: true
+  source_read: docs/design/2026-10-12_DN-014_executive_summary_brief.md#L1-L6
+  why: 'A step already taken: the status line records that he accepted the brief on 2026-10-11/12; the brief itself
+    (DN-014) is the record of the substance.'
+  note: L4 is DN-014 status metadata; the writer-owns-wording clause is the brief scope, already in force via the
+    v3 and USAFacts tasks that implement DN-014.
+- id: U-358e6fe2
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-12_DN-014_executive_summary_brief.md#L5
+  holds: 'DN-014 header (docs/design/2026-10-12_DN-014_executive_summary_brief.md:5, the DN is the record: Supersedes
+    as writer input DN-013-R5/R6 where they conflict)'
+  note: The statement is DN-014 own supersession decision, accepted by the operator (L4); DN-014 is the record that
+    holds it.
+- id: U-3871eaa2
+  disposition: not_a_need_or_decision
+  his_words: true
+  source_read: docs/design/2026-10-12_DN-014_executive_summary_brief.md#L63
+  why: Rationale for the authoring choice (his experience writing two books with Opus 4.8), not a separate decision;
+    the decision it supports is DN-014 §9 (U-6b1e0cc9).
+  note: Same line 63 as the Opus 4.8 author / Fable reviewer decision; this sentence only gives the reason.
+- id: U-57c63df5
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-02_DN-010_value_effort_matrix_decision_support.md#L1-L13
+  holds: DN-010, docs/design/2026-10-02_DN-010_value_effort_matrix_decision_support.md:4-5,13 (the DN is the record;
+    status operator decision 2026-10-02); enforced by tests/test_scan_catalog.py:341-344 (no score/rank/bound module
+    reads a value column)
+  note: 'The Amends line of DN-010 records the scope of his 2026-10-02 decision: DN-009 d3 stands for the score
+    and impact/return claims, one view carved out. DN-012:5,27 and DD-069 later cite DN-009 d3 as still holding.'
+- id: U-475a4fbb
+  disposition: not_a_need_or_decision
+  his_words: false
+  source_read: docs/design/2026-10-02_DN-010_value_effort_matrix_decision_support.md#L9-L19
+  why: Desktop arrangement (DN-010 section 2, The arrangement) implementing his decision in section 1, not his words;
+    it is in any case held by DN-010:13 and enforced by tests/test_scan_catalog.py:341-347.
+  note: 'Section 1 (L9) carries the operator position; section 2 is the Desktop design that keeps the value view
+    apart from the score. The rule is held: tests/test_scan_catalog.py statically forbids value_rating/value_basis
+    in the scoring closure.'
+- id: U-10266962
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-02_DN-009_deck_rejected_evidence_map_first.md#L3-L4,L15-L21
+  holds: DN-009 d3, docs/design/2026-10-02_DN-009_deck_rejected_evidence_map_first.md:21 (the DN is the record;
+    status operator decisions 2026-10-02); reaffirmed docs/design/2026-10-06_DN-012_audit_closure_absence_verdicts_and_scoring.md:5,27
+    (Weighting (DN-009 d3 holds)); amended for one view by DN-010:5
+  note: DN-009 is recorded as operator decisions. No later note adopts a weighting; DN-010 carves out the value-by-effort
+    view but keeps ROI/impact/return forbidden (DN-010:18), and DD-069 (docs/design_decisions.md:1292) is under
+    DN-009 d3.
+- id: U-22ab94fc
+  disposition: restates
+  his_words: true
+  source_read: handoffs/2026-10-21_diagnostic_landed_tool_trial_protocol.md#L76-L82
+  holds: 'DN-017 (docs/design/2026-10-21_DN-017_commercial_tool_trial_protocol.md:4: Draft protocol for the operator
+    to follow by hand. Not a CC task.)'
+  note: 'The handoff resume line reports the plan that the operator runs the Semrush trial by hand; DN-017 is the
+    pre-registered protocol holding it. Not yet done: docs/research/2026-10-21_semrush_trial/ does not exist in
+    the worktree.'
+- id: U-607381c2
+  disposition: not_a_need_or_decision
+  his_words: false
+  source_read: docs/design/2026-10-02_DN-009_deck_rejected_evidence_map_first.md#L37-L39
+  why: Desktop note of a one-off workaround for defect 21af86f8 (operator commits the DN by hand); a spent step,
+    not his words.
+  note: DN-009 section 4 Open defect that bit again is Desktop prose about the commit-path defect; DN-009 was committed
+    and its tasks launched (the 2026-10-02 summary/figures RESULTs exist), so the step is done.
+- id: U-fbe25fce
+  disposition: not_a_need_or_decision
+  his_words: false
+  source_read: handoffs/2026-09-16_dispatcher_live_g1d_out_first_headless_defect.md#L9-L15
+  why: Handoff summary line (authored by Desktop under AD-030-R2) reporting a one-off action at thread close; a
+    spent step of the moment.
+  note: The underlying defect (headless session ending its turn) is held as a standing rule in CLAUDE.md Headless
+    sessions, citing cc_tasks/2026-09-16_headless_session_polls_to_completion.md; the hand re-run itself is not
+    a need or decision.
+- id: U-f1c8dc5b
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-15_DN-016_readiness_diagnostic_package_and_client_ladder.md#L1-L20
+  holds: DN-016 §2 ruling 2, the client ladder (docs/design/2026-10-15_DN-016_readiness_diagnostic_package_and_client_ladder.md:15)
+    — the DN is the record of the operator rulings of 2026-10-15 (L4)
+  note: DN-016 status line says Operator rulings 2026-10-15; the statement is its ruling 2 verbatim, so the DN holds
+    it. No later DN (DN-018..DN-020) changes the ladder rule.
+- id: U-f3ca7c23
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-02_DN-009_deck_rejected_evidence_map_first.md#L7-L17
+  holds: 'DN-009 d1, docs/design/2026-10-02_DN-009_deck_rejected_evidence_map_first.md:17 and :35 (the DN is the
+    record); cc_tasks/2026-10-02_summary_figures.md:5,19 (implements: Figure 1 USAFacts to framework, pass/fail
+    table, authored on the operator finding)'
+  note: L9 reports his verdict on the deck (His verdict stands). DN-009 replaced the deck destination in response
+    and the figures task (RESULT exists) was written explicitly from his finding that nothing showed what was built
+    relative to USAFacts or what the tests found.
+- id: U-a81a003f
+  disposition: restates
+  his_words: true
+  source_read: handoffs/2026-10-07_desktop_audit_closure_dn013_parallel_known_endpoints_prose.md#L13-L15
+  holds: DN-013 (docs/design/2026-10-06_DN-013_parallelism_known_endpoints_and_prose.md:9 R1, :17 R2, :19 R3, :21
+    R4)
+  note: The handoff line reports his three named defects and points to DN-013, which records each ruling (R1 existence
+    vs discoverability; R2 parallel hosts; R3 worktree-per-task; R4 xdist and fast gate) with the task that implements
+    it.
+- id: U-cfb608e4
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-06_DN-013_parallelism_known_endpoints_and_prose.md#L13-L23
+  holds: DN-013-R2 (docs/design/2026-10-06_DN-013_parallelism_known_endpoints_and_prose.md:17, the DN is the record);
+    built per cc_tasks/2026-10-07_parallel_hosts_and_fast_gate_RESULT.md:16-17
+  note: 'DN-013 records the operator ruling (L3: from his objections at thread close); the parallel-hosts RESULT
+    reports one re-entrant lock per netloc and run.map_by_host with one worker per netloc.'
+- id: U-c6451854
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-06_DN-013_parallelism_known_endpoints_and_prose.md#L19
+  holds: DN-013-R3 (docs/design/2026-10-06_DN-013_parallelism_known_endpoints_and_prose.md:19, the DN is the record),
+    amended by DN-013 ADDENDUM 01 A2 (docs/design/2026-10-07_DN-013_ADDENDUM_01_split_r1_and_r3_premise.md:13, SEL-004);
+    in force per seldon.yaml:107-114 (dispatched worktrees, seldon/core/worktree.py::link)
+  note: R3 is the ruling; ADDENDUM 01 A2 corrected only its independence premise (declared by resource, not inferred
+    from precedes) and registered SEL-004; seldon.yaml shows dispatched tasks now run in per-task worktrees.
+- id: U-b663f413
+  disposition: not_a_need_or_decision
+  his_words: false
+  source_read: docs/design/2026-10-07_DN-013_ADDENDUM_01_split_r1_and_r3_premise.md#L1-L22
+  why: 'Not his words: a Desktop addendum order-of-work line (A5) saying SEL-004 is to be launched by the operator;
+    a dated sequencing instruction now spent.'
+  note: ADDENDUM 01 L3 says it was written by a Desktop session from a RESULT and the dispatcher record; A5 is a
+    plan of work, and SEL-004 is a seldon-repo task (aa428cde, L13).
+- id: U-e143e6ab
+  disposition: not_a_need_or_decision
+  his_words: false
+  source_read: handoffs/2026-09-07_scan_run_2_dispatched.md#L40-L52
+  why: Desktop handoff instruction to the next OODA on what to verify after scan_run_2; spent with that thread.
+  note: 'L48 is a verify-first checklist written by Desktop. The second-client-identity option it names was closed
+    by DD-060 (docs/design_decisions.md:1068-1073: one client identity, never varied; refusals are findings).'
+- id: U-aadb97a7
+  disposition: restates
+  his_words: false
+  source_read: handoffs/2026-09-07_projection_repair_and_eda_dispatched.md#L14-L52
+  holds: DD-054 §3/§5, docs/design_decisions.md:958 and :962 (A12 promotion is an operator decision; what promotion
+    requires)
+  note: Desktop text listing operator inputs still open. Its A12 half is held by DD-054. The allowlisting-contact
+    half is a separate open item (see U-5ee80464). A12 still sits as a candidate in assessment/harness/scan/params.yaml:57-62.
+- id: U-5ee80464
+  disposition: superseded
+  his_words: false
+  source_read: handoffs/2026-09-07_scan_run_dispatched.md#L8-L56
+  superseded_by: 'docs/design/2026-09-19_DN-007_operator_rulings_and_state.md:9,13 (ruling 1: the operator is brought
+    in only for credentials, unroutable blocks and public releases; ruling 5: tests the project cannot run are recorded
+    as the requirement that unlocks them, with who provides); held as framework/ai_readiness_framework.json:7132
+    pre:publisher-admits-the-identified-client (who_provides: publisher)'
+  note: 'Reconciled by the AR-004 session from need_nothing_holds/undecided: the same ask as U-b0f70531 (BLS, BTS
+    and SSA allowlisting the identified client). DN-007 rulings 1 and 5 turned an operator ask into a recorded publisher-grant
+    precondition (pre:publisher-admits-the-identified-client, who_provides: publisher), and DD-060 records the refusals
+    as findings. The reader''s grounding: Desktop handoff text at L52. Later handoffs carry it forward as still
+    open, e.g. handoffs/2026-09-10_thread_close_harness_v5_rejudge_dispatched.md §6 item 3. DD-060 (docs/design_decisions.md:1073)
+    records refusals as findings but decides nothing about asking. No DD or DN records a decision.'
+  corrected: '2026-12-02 by the AR-004 session: one item, one disposition across two reading slices'
+- id: U-060057a4
+  disposition: restates
+  his_words: false
+  source_read: handoffs/2026-09-07_scan_run_dispatched.md#L8-L20
+  holds: DD-054 §3, docs/design_decisions.md:958 (Promotion is an operator decision); §5 at :962 states what promotion
+    would require
+  note: The handoff paraphrases DD-054, so the words are Desktop prose summarising the DD, not his. DD-054 is the
+    record.
+- id: U-ef3f67e9
+  disposition: restates
+  his_words: true
+  source_read: handoffs/2026-09-15_thread_close_l0_shipped_rejudgements_on_log.md#L203-L222
+  holds: DN-005 §3, docs/design/2026-09-15_DN-005_reorientation_the_framework_is_the_goal.md:51 (no DOI, no host
+    repository unless the operator asks for it)
+  note: The addendum was authored at the operator's direction on 2026-09-15 and reports his ruling. DN-005 §3 records
+    the same decision.
+- id: U-95686471
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-09-15_DN-005_reorientation_the_framework_is_the_goal.md#L44-L56
+  holds: DN-005 §3, docs/design/2026-09-15_DN-005_reorientation_the_framework_is_the_goal.md:51 (the DN is itself
+    the decision record)
+  note: The statement is DN-005's own decision line. DN-005 was written at the operator's direction (L3) after he
+    corrected the goal. CLAUDE.md:9 cites DN-005 as the standing map.
+- id: U-94239fab
+  disposition: restates
+  his_words: true
+  source_read: handoffs/2026-09-15_thread_close_l0_shipped_rejudgements_on_log.md#L203-L215
+  holds: DN-005 §3, docs/design/2026-09-15_DN-005_reorientation_the_framework_is_the_goal.md:51 (The publication-process
+    track is closed)
+  note: The handoff addendum at L211 was authored at his direction. DN-005 §3 is the holding record.
+- id: U-43b3681f
+  disposition: restates
+  his_words: true
+  source_read: handoffs/2026-09-15_thread_close_l0_shipped_rejudgements_on_log.md#L203-L215
+  holds: CLAUDE.md:9 (naming the most recent artifact as the goal is the error it exists to stop) and DN-005, docs/design/2026-09-15_DN-005_reorientation_the_framework_is_the_goal.md:3
+  note: Reports his rejection of both the publication framing and the ICSP-brief framing. Project CLAUDE.md:9 and
+    DN-005 hold it as the standing rule.
+- id: U-dbac6f51
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-09-15_DN-006_standing_dispatcher_ADDENDUM_07.md#L1-L30
+  holds: DN-006 ADDENDUM_07 §1, docs/design/2026-09-15_DN-006_standing_dispatcher_ADDENDUM_07.md:17 (This project
+    now has no schedule; dispatch.cadence is []). The addendum is itself the decision record.
+  note: 'L5-8 report the operator''s ruling of 2026-09-18. §1 enacts it: the cadence is removed and the next cycle
+    runs when the operator asks.'
+- id: U-560639ac
+  disposition: not_a_need_or_decision
+  his_words: false
+  source_read: handoffs/2026-09-15_thread_close_l0_shipped_rejudgements_on_log.md#L207-L222
+  why: 'Desktop''s handoff mechanics: an addendum overriding that thread''s generated first action and dispatch
+    block; spent with the thread.'
+  note: L209 is Desktop's text, written at his direction, correcting one handoff's resume line. The substance it
+    carries (the reorientation) is held by DN-005.
+- id: U-ed512802
+  disposition: need_nothing_holds
+  his_words: false
+  source_read: handoffs/2026-09-10_thread_close_harness_v5_rejudge_dispatched.md#L50-L62
+  need:
+    statement: The operator rules on whether kg/schema.yaml gains an Obligation node type with force in {obligation,
+      prohibition, permission, recommendation} or keeps Claim(normative), per the staged proposal corpus/staging/proposed_schema/obligation_node_type.jsonl.
+    disposition: undecided
+  note: Desktop's operator-items list (L57; 'Desktop recommends adding it. Invariant 4 makes this his.'). kg/schema.yaml
+    has no Obligation type, and no DD or DN rules on it. cc_tasks/2026-09-10_corpus_noaa_esip_RESULT.md:113 only
+    staged it for §6 review.
+  recorded_as: STR-002 (SRS_Requirement, docs/se/strs.md; seldon req add, disposition undecided)
+- id: U-739f19d7
+  disposition: not_a_need_or_decision
+  his_words: false
+  source_read: handoffs/2026-09-08_scan_frame_fss_addendum2_dispatched.md#L12-L24
+  why: 'A handoff''s request for operator input. It is spent: Desktop made the flagship declarations itself on 2026-09-10.'
+  note: docs/design/fss_flagship_declarations.md:3 says 'Desktop declaration. Supersedes "pending operator declaration"'
+    for these bodies. The 2026-09-10 handoff §6 item 4 says flagship declarations were parked on him by over-conservative
+    rules and have been decided.
+- id: U-b2668aa1
+  disposition: superseded
+  his_words: true
+  source_read: handoffs/2026-09-08_scan_frame_fss_dispatched.md#L10-L20
+  superseded_by: DD-059, docs/design_decisions.md:1052 (There is no Tier B)
+  note: 'His 2026-09-08 frame ruling (handoff §2) created Tier B. DD-059 removed it the same day: the 14 departments
+    stay on the roster as a registered fact used by nothing.'
+- id: U-e11a182c
+  disposition: superseded
+  his_words: true
+  source_read: handoffs/2026-09-08_scan_frame_fss_dispatched.md#L10-L20
+  superseded_by: DN-006 ADDENDUM_07, docs/design/2026-09-15_DN-006_standing_dispatcher_ADDENDUM_07.md:3-8 and :17
+    (operator ruling 2026-09-18)
+  note: 'The monthly cadence was recorded in DD-060 (docs/design_decisions.md:1079). His 2026-09-18 ruling replaced
+    it with no schedule: a rescan runs on request.'
+- id: U-72701be6
+  disposition: superseded
+  his_words: true
+  source_read: handoffs/2026-09-08_scan_frame_fss_dispatched.md#L10-L20
+  superseded_by: DD-066, docs/design_decisions.md:1224 (G1-D host-level leg withdrawn; operator value input 2026-09-15)
+  note: The headline set was enacted in assessment/harness/scan/params.yaml:57-62 and cc_tasks/2026-09-08_scan_frame_fss.md:14.
+    DD-066 then removed G1-D, so tier0.legs is now A4, A5, A10, A11-declared and A12 (candidate, beside).
+- id: U-a9dc60dd
+  disposition: not_a_need_or_decision
+  his_words: true
+  source_read: handoffs/2026-09-07_scan_run_dispatched.md#L44-L52
+  why: A dated deadline for the week of 2026-09-07 that is spent; the charts were delivered by cc_tasks/2026-09-07_eda_and_charts_RESULT.md.
+  note: L50 reports his wish for charts by the end of the week. The eda-and-charts RESULT exists, and report-draft
+    followed (cc_tasks/2026-09-09_report_draft.md).
+- id: U-625040d0
+  disposition: not_a_need_or_decision
+  his_words: true
+  source_read: handoffs/2026-09-07_scan_run_dispatched.md#L8-L16
+  why: A week-scoped priority (2026-09-06/07) that is spent; the scan, EDA and charts ran and the written report
+    followed.
+  note: L13 is labelled 'Priority (operator, 2026-09-06)'. The scan_run, scan_run_2 and eda_and_charts RESULTs exist.
+    The standing sequencing half (instrument first) is held by DD-049.
+- id: U-d39a88ee
+  disposition: restates
+  his_words: true
+  source_read: handoffs/2026-09-07_projection_repair_and_eda_dispatched.md#L14-L24
+  holds: cc_tasks/2026-09-06_freeze_and_framework_graph.md:22 (Progress at every level with partial completion is
+    a coverage model); built by cc_tasks/2026-09-07_framework_projection_repair_RESULT.md:28 (Rule-[:MEASURES]->AssessmentIndicator,
+    29 edges)
+  note: L20 reports his requirement as unmet in the graph. The repair task added the MEASURES traversal, and DD-057
+    (docs/design_decisions.md:999) holds the projection contract.
+- id: U-834ac459
+  disposition: restates
+  his_words: true
+  source_read: handoffs/2026-09-07_scan_run_dispatched.md#L8-L16
+  holds: DD-049, docs/design_decisions.md:861 (the KG is frozen good-enough for the September-January instrument
+    cycle)
+  note: L13 reports his 2026-09-06 priority. DD-049 records the freeze and the sequencing, and tags kg-freeze-2026-09-06.
+- id: U-be45f1c3
+  disposition: restates
+  his_words: true
+  source_read: handoffs/2026-09-15_thread_close_l0_shipped_rejudgements_on_log.md#L210-L222
+  holds: DD-054, docs/design_decisions.md:948 (A12 is a CANDIDATE indicator, not adopted without the operator) and
+    :979 (a candidate indicator never moves)
+  note: The handoff Operator items paragraph reports where his open items landed (DOI not minted; A12 stays CANDIDATE).
+    DD-054 already holds A12 as candidate until he adopts it; DN-008:19 confirms A12 candidate at the freeze.
+- id: U-b0f70531
+  disposition: superseded
+  his_words: false
+  source_read: handoffs/2026-09-10_thread_close_harness_v5_rejudge_dispatched.md#L52-L62
+  superseded_by: 'docs/design/2026-09-19_DN-007_operator_rulings_and_state.md:9,13 (ruling 1: the operator is brought
+    in only for credentials, unroutable blocks and public releases; ruling 5: tests the project cannot run are recorded
+    as the requirement that unlocks them, with who provides); held as framework/ai_readiness_framework.json:7132
+    pre:publisher-admits-the-identified-client (who_provides: publisher)'
+  note: 'Desktop list of operator items placing the BLS/BTS/SSA ask on him. The item vanishes from handoffs after
+    2026-09-10 (09-15 handoff: Operator items: none), and DN-007 replaced an operator ask with a recorded publisher-grant
+    precondition answered by get_requirements.'
+- id: U-81d793aa
+  disposition: not_a_need_or_decision
+  his_words: false
+  source_read: handoffs/2026-09-08_scan_frame_fss_addendum2_dispatched.md#L12-L22
+  why: 'Desktop handoff status list of items open on 2026-09-08 (fact of the moment); each was later decided: A12
+    by DD-054, retention by DD-058, allowlisting by DN-007 rulings 1 and 5.'
+  note: Line 18 is Desktop state prose (Still open from before). A12 candidate status is held at docs/design_decisions.md:948;
+    retention of contact-record bodies decided at docs/design_decisions.md:1014 (DD-058); the allowlisting ask is
+    superseded (see U-b0f70531).
+- id: U-15d31428
+  disposition: not_a_need_or_decision
+  his_words: false
+  source_read: handoffs/2026-09-08_scan_run_2_addendum_dispatched.md#L32-L38
+  why: Closing sentence of a Desktop handoff next-OODA instruction stating which items were open that day; a spent
+    fact of the moment, both items since decided (DD-054; DN-007 rulings 1 and 5).
+  note: 'Line 38 is the handoff instruction to the next thread; the two items are disposed elsewhere: A12 at docs/design_decisions.md:948,
+    allowlisting by docs/design/2026-09-19_DN-007_operator_rulings_and_state.md:9,13.'
+- id: U-0b57e8e1
+  disposition: restates
+  his_words: true
+  source_read: handoffs/2026-09-08_scan_frame_fss_dispatched.md#L14-L18
+  holds: DD-060, docs/design_decisions.md:1068-1072 (one client identity ai-readiness-kg-scanner/0.2 (+https://github.com/brockwebb/ai-readiness-kg),
+    contact URL on its face); implemented by cc_tasks/2026-09-08_scan_frame_fss.md:43
+  note: Line 18 is under §2 Frame decision (operator, this session), so it reports his ruling. DD-060 holds the
+    UA with contact URL; the adopter path (cc_tasks/2026-09-19_adopter_path.md:22) extends it to adopters.
+- id: U-95e68082
+  disposition: superseded
+  his_words: true
+  source_read: docs/design/2026-10-02_DN-009_deck_rejected_evidence_map_first.md#L21-L25
+  superseded_by: DN-020 A1, docs/design/2026-11-04_DN-020_usafacts_three_tracks_as_the_base_document_and_the_tailoring_record.md:102
+  note: 'DN-009 d4 (operator report of the EO of 2026-09-29) said use the EO term once with citation and footnote.
+    By DN-020 A1 the EO is taken as confirmed (T6) and reader documents use SI throughout: titles say SI readiness
+    and first use reads SI (the federal term for what was called AI); DN-014:10 likewise defines SI readiness. The
+    record-not-renamed part is not contradicted.'
+- id: U-0ca577a7
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-02_DN-009_deck_rejected_evidence_map_first.md#L3-L4,L25
+  holds: DN-009 d5, docs/design/2026-10-02_DN-009_deck_rejected_evidence_map_first.md:25 (the DN is the record);
+    docs/design/2026-10-15_DN-016_readiness_diagnostic_package_and_client_ladder.md:14 (the thing that runs it is
+    the public client); docs/design/2026-10-15_DN-015_instrument_specification.md:54 (access denial is its own state)
+  note: DN-009 records operator decisions of 2026-10-02. DN-016 made the public client the named actor in every
+    rendered product, and DN-015/DN-020 T5 (L51) keep blocked as a separate state from fail and not measured.
+- id: U-dcf9a74b
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-02_DN-009_deck_rejected_evidence_map_first.md#L29-L31
+  holds: 'DN-009 d8, docs/design/2026-10-02_DN-009_deck_rejected_evidence_map_first.md:31 (the DN is the record);
+    cc_tasks/2026-10-02_evidence_map_prior_art.md:5,17 (implements: corpus first through the MCP, then web, nothing
+    from memory)'
+  note: DN-009 status is operator decisions 2026-10-02. The prior-art evidence-map task (and its v2 with RESULT)
+    was authored under decision 8 and executes exactly the corpus-then-web search per claim.
+- id: U-89cd9ffb
+  disposition: need_nothing_holds
+  his_words: true
+  source_read: docs/design/2026-10-02_DN-009_deck_rejected_evidence_map_first.md#L27
+  need:
+    statement: Every framework indicator classed open_tooling (measurable from outside with open tooling; 8 rows
+      in cc_tasks/2026-10-02_evidence_map_record_RESULT.md:6, e.g. A7 and F3 via the Wayback CDX server) is measured
+      on a cycle of record before a summary claims the measurement boundary.
+    disposition: undecided
+  note: DN-009 d6 (operator decisions) committed it; the evidence_map_record RESULT:6 lists the 8 rows as becoming
+    tasks before the summary (DN-009 d6), but no later cc_tasks file measures them (no task names wayback/A7 after
+    2026-10-02) and the summary moved to the operator under DN-013-R5 and DN-014 without this gate.
+  recorded_as: STR-003 (SRS_Requirement, docs/se/strs.md; seldon req add, disposition undecided)
+- id: U-b081cc18
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-02_DN-010_value_effort_matrix_decision_support.md#L4-L9
+  holds: 'DN-010 section 1, docs/design/2026-10-02_DN-010_value_effort_matrix_decision_support.md:9 (the DN is the
+    record); docs/design/2026-10-12_DN-014_executive_summary_brief.md:18,23 (Not a scanning tool: a decision support
+    system; accepted by the operator)'
+  note: L9 reports The operator position. DN-014, accepted by the operator 2026-10-12, states the product as a decision
+    support system, and DN-018:5 cites DN-014 for it.
+- id: U-ce11f213
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-02_DN-010_value_effort_matrix_decision_support.md#L9-L19
+  holds: DN-010, docs/design/2026-10-02_DN-010_value_effort_matrix_decision_support.md:9,13-15 (the DN is the record);
+    built in the scan catalog, tests/test_scan_catalog.py:201-218 (value_rating, effort_level per row); DN-014:18
+    (what to fix first)
+  note: His need (cheap vs worth doing actions) is the reason for the DN-010 effort-by-value view, carried by the
+    scan catalog task aaffd0db (DN-010:27) and enforced by its tests on value and effort columns.
+- id: U-7fd6ce87
+  disposition: restates
+  his_words: true
+  source_read: docs/design/2026-10-02_DN-010_value_effort_matrix_decision_support.md#L9-L15
+  holds: 'DN-010, docs/design/2026-10-02_DN-010_value_effort_matrix_decision_support.md:9,14-15 (the DN is the record:
+    staffing_band/cost_band 1-5, value rubric 1-5, matrix axis); enforced by tests/test_scan_catalog.py:213-217
+    (effort_level is the higher band or TBD)'
+  note: Section 1 records the five-point scales as his decision; section 2 specifies them and the scan catalog tests
+    check effort_level and value_basis on every rated row.
+- id: U-3eddd83e
+  disposition: not_a_need_or_decision
+  his_words: false
+  source_read: handoffs/2026-10-02_deck_rejected_evidence_map_tasks_registered.md#L9-L15
+  why: A handoff summary line (Desktop-authored under AD-030-R2) recapping decisions whose record is DN-009 d1,
+    d3, d4, d7 (docs/design/2026-10-02_DN-009_deck_rejected_evidence_map_first.md:17-29); not a statement of its
+    own.
+  note: 'Each item is held or replaced elsewhere: bounds not ROI is DN-009:21, EO as citation is DN-009:23 (later
+    DN-020:102), reader gate is DN-009:29, and the one page above a 4-6 page brief was dropped as a Desktop deliverable
+    by DN-013-R5 (DN-013:29).'

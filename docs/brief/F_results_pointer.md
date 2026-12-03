@@ -18,7 +18,7 @@ Pointers only. No number is re-typed here: each Result is named with its id, and
 
 ## Headline Results
 
-The headline Results are the ones the report's opening section quotes (`docs/reports/sections/10_frame.md`, 12 names), each looked up on the Seldon graph by name.
+The headline Results are the ones the report's opening section quotes (`docs/reports/sections/10_frame.md`, 12 names), each looked up on the Seldon graph by name, with its state as `seldon_events.jsonl` at commit `b6acf1a10630` projects it.
 
 | Result | artifact id | state |
 |---|---|---|

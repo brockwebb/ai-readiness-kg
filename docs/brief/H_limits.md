@@ -102,10 +102,16 @@ Both scoring schemes weight equally because this project has no basis for other 
 
 ## Roadmap items already on the graph
 
+Each with its state as `seldon_events.jsonl` at commit `b6acf1a10630` projects it; an item whose state is terminal carries the reason it ended.
+
 * `bb46ddb5` (superseded):
 
   > FUTURE (not scheduled, not a side quest now): session-spend estimation. Survey prior art first (ccusage and similar transcript meters; agent cost-prediction literature; reference-class forecasting for task estimates), then the smallest tooling: the dispatcher writes each session's measured token total to the dispatch log and onto the ResearchTask beside the task file's estimate; a report compares estimate to actual by task shape and model. Also here: `dispatch.model` default and an optional per-task `**Model:**` header (the dispatcher launches on the default model today; seldon.yaml has no model key). Seed data points, 2026-09-21: stopped G4 run 691K tokens on Sonnet, 11 calls, 59 s; Opus task sessions of 2026-09-19/20 averaged tens of millions each, 98.9 percent cache reads (ccusage).
 
-* `8a9a89d7` (proposed):
+  > Ended: Done in seldon, not here: QC-002 (seldon ResearchTask 22730567-adfa-4c90-92e9-d17c9098c268, completed; cc_tasks/2026-10-14_QC-002_ad037_r6_four_stations_in_the_dispatcher_RESULT.md) has the dispatcher record each session's measured tokens against the task's Spend estimate as CPI at every milestone, and `seldon qc chart` compares estimate to actual across tasks; the per-task `**Model:**` header exists under AD-035 (seldon/core/dispatch.py). The edge cannot be written: --superseded-by validates inside this project's graph only, so the seldon id is recorded here and as superseded_by_external.
+
+* `8a9a89d7` (withdrawn):
 
   > FUTURE (not scheduled; trigger: the operator knows what the NSDS tools are and how to reach them): NSDS bake-off. The National Secure Data Service has a pilot of AI-readiness tools that can be pointed at websites. When the operator knows what the tools are and how to access them: design paired tests against the same hosts and cycle this framework scanned, to get comparative baselines and to find what the commercial or NSDS tools capture that this harness cannot (and the reverse). Output: a comparison table for the brief's limits-and-roadmap chapter (MVP brief task 5f1bf9f0 does NOT wait on this), and a position on complementary use (NSDS or commercial tooling as an additional data source where budget allows). Requirements for each external test are recorded the way `get_requirements` already records tests this harness cannot run alone.
+
+  > Ended: stale 60 days, no trigger seen

@@ -51,6 +51,17 @@ dispatch:
   # anchored at AD-037-R9 that names it in its scope (seldon tests/test_dispatch_parallel_held.py fails otherwise).
   max_parallel: 1
 
+  # AD-038-R11: the headers a task file must carry to be a candidate. Written by hand BEFORE
+  # `seldon dispatch adopt` ran (AR-004 Part B, `docs/evidence/ar004/spec_check.md`), because adopt
+  # writes the kit-wide minimum [Spend, Network] and never rewrites a present key: the minimum
+  # would have dropped this repository's own third header (DN-005 §5 rule 1), which an absent
+  # key kept through seldon's REQUIRED_HEADERS. This list is that constant, declared, so the
+  # candidates do not change.
+  candidacy_headers:
+  - Spend
+  - Network
+  - Framework layer served
+
   # THE STANDING BAND, as a REFERENCE and never a copied number (DN-006 §5). This is the same
   # value the preemptive spend guard enforces (DD-022, `kg/spend.py`); a second copy here would
   # drift silently the first time the operator moved the cap and nothing would say so.
@@ -174,6 +185,13 @@ dispatch:
   # The template `cc_tasks/templates/scan_cycle.md` stays and is rendered on request by the command
   # in `cc_tasks/2026-09-18_cadence_off_RESULT.md` §1 until Seldon ships `seldon cadence render`.
   cadence: []
+  # Copied from the kit's dispatch block (seldon/seldon.yaml), where its reason is.
+  stuck_after_passes_by_criterion:
+    dirty_tree: 1
+  # The launchd job; `seldon go` reports `dispatch: on` only while it is loaded.
+  launchd_label: com.brock.airkg-dispatch
+  # AD-038-R17: the OODA knowledge source's session timeout in seconds (it holds nothing); 0 is off.
+  ooda_grace_s: 0
 
 prior_art:
   # AD-036 (seldon): the prior-art receipts gate, by REFERENCE to seldon's one definition, never a copy (SQ-010
@@ -215,3 +233,104 @@ recall:
     k: 20                       # seldon.yaml recall.served.k
     rrf_k: 60                   # seldon.yaml recall.served.rrf_k: Cormack, Clarke and Buettcher 2009
     graphs: {}
+
+jobs:
+  dispatch:
+    # Copied from the kit's dispatch block (seldon/seldon.yaml), where its reason is.
+    log_max_line_chars: 2000
+    # Copied from the kit's dispatch block (seldon/seldon.yaml), where its reason is.
+    log_max_run_bytes: 2097152
+    # Copied from the kit's dispatch block (seldon/seldon.yaml), where its reason is.
+    log_retention_days: 30
+
+# The sibling repositories this project's runs depend on, read by `dispatch.stations.environment_ref`
+# (hazbrief-mcp's and aacps-ai-policy's form, seldon SEL-016). Written by `seldon project new` (SEL-019) from
+# the kit's `project_new.environment_packages`.
+environment:
+  packages:
+  - squiddy
+  - seldon
+
+desktop_commit:
+  scan:
+    # FC-02 (constitution 6.1): every handoff is run through the secret scanner before it is committed. Copied by
+    # `seldon project new` (SEL-019) from the kit's `desktop_commit.scan`, its program re-rooted at this project.
+    roots:
+    - handoffs/
+    command:
+    - ../squiddy/.venv/bin/python
+    - -m
+    - squiddy.secret_scan
+# AD-033: the decision register. Records are YAML files under docs/decisions/register/, one per record event,
+# written only by `seldon decision`; docs/decisions/REGISTER.md is rendered. Declared by `seldon project new`
+# (AD-033-R13, SEL-033): a project with none has no record of its rulings, and `seldon go` and `seldon verify`
+# say so.
+decisions:
+  repository: ai-readiness-kg
+
+docs:
+  # AD-013-R2: the systems-engineering documents, projections of this project's SRS_Requirement nodes, rendered by
+  # `seldon docs generate requirements|rtm` between seldon:projection markers. Declared by `seldon project new`
+  # (SEL-057) from the kit's `project_new.projections`. The requirements are the operator's needs, authored with
+  # `seldon req add --document <path>`; the command writes none.
+  projections:
+  - path: docs/se/strs.md
+    kind: requirements
+    columns:
+    - header: ID
+      source: requirement_id
+    - header: Need
+      source: description
+    - header: Source
+      source: set_by
+    - header: Status
+      source: '@status'
+  - path: docs/se/syrs.md
+    kind: requirements
+    columns:
+    - header: ID
+      source: requirement_id
+    - header: Requirement
+      source: description
+    - header: Source
+      source: set_by
+    - header: Derived from
+      source: '@derived_from'
+    - header: Method
+      source: verification_method
+    - header: Verified by
+      source: '@verified_by'
+    - header: Status
+      source: '@status'
+  - path: docs/se/icd.md
+    kind: requirements
+    columns:
+    - header: ID
+      source: requirement_id
+    - header: Interface
+      source: description
+    - header: Source
+      source: set_by
+    - header: Derived from
+      source: '@derived_from'
+    - header: Method
+      source: verification_method
+    - header: Verified by
+      source: '@verified_by'
+    - header: Status
+      source: '@status'
+  - path: docs/se/rtm.md
+    kind: rtm
+    columns:
+    - header: ID
+      source: requirement_id
+    - header: Requirement
+      source: description
+    - header: Derived from
+      source: '@derived_from'
+    - header: Method
+      source: verification_method
+    - header: Verified by
+      source: '@verified_by'
+    - header: Status and verification
+      source: '@status'
