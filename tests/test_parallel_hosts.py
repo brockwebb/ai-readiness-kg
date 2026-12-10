@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import contextlib
 import copy
+import json
 import re
 import sys
 import threading
@@ -50,10 +51,11 @@ TEST_INTERVAL_RPS = 20
 
 #: Keys that record WHEN or HOW LONG, never WHAT. `captured_at` and `read_at` are wall and
 #: monotonic stamps; `elapsed_ms` is a duration; `earliest_surface_captured_at` is E5's copy of
-#: the first stamp; `fetched_at` is named by the task file and absent today. Nothing else is
-#: removed, so anything else that differs is a difference in what was measured.
+#: the first stamp; `fetched_at` is named by the task file and absent today; `issued_at` is the
+#: wall stamp on each `request_log` line (AR-005 Part A). Nothing else is removed, so anything
+#: else that differs is a difference in what was measured.
 TIMING_KEYS = frozenset({"captured_at", "read_at", "elapsed_ms",
-                         "earliest_surface_captured_at", "fetched_at"})
+                         "earliest_surface_captured_at", "fetched_at", "issued_at"})
 
 #: E5's reason QUOTES the first real host's `captured_at` ("every control observation precedes
 #: the first real host (2026-...)"), so the stamp is masked inside reasons, and only there.
@@ -132,6 +134,9 @@ def normalize(payload):
         return x
     out = walk(payload)
     out["robots_log"] = sorted(out["robots_log"], key=lambda r: (r["netloc"], r["url"]))
+    # The request log's ORDER is the order of contact across workers, timing like the above;
+    # its lines (host, path, method, status, bytes) are compared as a multiset.
+    out["request_log"] = sorted(out["request_log"], key=lambda r: json.dumps(r, sort_keys=True))
     return out
 
 

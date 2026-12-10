@@ -1,0 +1,223 @@
+{
+ "task": "cc_tasks/2026-09-09_report_draft.md",
+ "cycle": "spot_census_2026-12-10",
+ "params_hash": "9f0baa300c6ba0802ecbf6c148c21b9b9e06583e8519060837833fffe8940775",
+ "scope": "spot",
+ "spot_targets": [
+  "CENSUS"
+ ],
+ "measured_on": "2026-12-10",
+ "note": "PARTIAL. Product-level legs over DECLARED flagship surfaces only. An agency with no declared flagship carries `not declared`, which is neither a fail nor an omission.",
+ "surface_disagreements": {
+  "cells": 1,
+  "bodies": 1,
+  "comparable_bodies": 1,
+  "compared_legs": [
+   "A4",
+   "A5",
+   "A10",
+   "A11-declared"
+  ]
+ },
+ "tier": "A",
+ "partial": true,
+ "declared_agencies": 1,
+ "declared_surfaces": 2,
+ "legs_frontier": [
+  {
+   "leg": "A9",
+   "indicator": "ind:A9",
+   "as_of": "2026-01",
+   "decision": "DN-012 d4"
+  }
+ ],
+ "parent_host": {
+  "decision": "DN-012 d5",
+  "task": "cc_tasks/2026-10-06_scoring_frontier_parent_host_counts.md",
+  "legs": [
+   "A4",
+   "A5",
+   "A11-declared",
+   "D4",
+   "A12",
+   "B1",
+   "B4",
+   "D3",
+   "G4",
+   "D2",
+   "A13"
+  ],
+  "bodies": [
+   {
+    "body": "DRSMSU",
+    "host": "www.federalreserve.gov",
+    "answers_for": "Board of Governors of the Federal Reserve System",
+    "signals": [
+     "the frame's home surface for the body is `https://www.federalreserve.gov/econres/rsmecs-staff.htm`, a section of `www.federalreserve.gov` rather than its root"
+    ],
+    "cells": {}
+   },
+   {
+    "body": "NAHMSAPHIS",
+    "host": "www.aphis.usda.gov",
+    "answers_for": "Department of Agriculture",
+    "signals": [
+     "the frame's home surface for the body is `https://www.aphis.usda.gov/aphis/ourfocus/animalhealth/monitoring-and-surveillance/nahms`, a section of `www.aphis.usda.gov` rather than its root"
+    ],
+    "cells": {}
+   },
+   {
+    "body": "NCHS",
+    "host": "www.cdc.gov",
+    "answers_for": "Centers for Disease Control and Prevention",
+    "signals": [
+     "the cycle-1 roster row carries `host_shared_with: Centers for Disease Control and Prevention` (assessment/harness/scan/targets.yaml)",
+     "the frame's home surface for the body is `https://www.cdc.gov/nchs/index.htm`, a section of `www.cdc.gov` rather than its root"
+    ],
+    "cells": {}
+   },
+   {
+    "body": "ORES",
+    "host": "www.ssa.gov",
+    "answers_for": "Social Security Administration",
+    "signals": [
+     "the .gov registry attributes `ssa.gov` to Social Security Administration, the roster's parent department, with no suborganization, and `www.ssa.gov` is that domain itself (state/fss_department_domains_2026-09.json)"
+    ],
+    "cells": {}
+   },
+   {
+    "body": "SAMHSACBHS",
+    "host": "www.samhsa.gov",
+    "answers_for": "Substance Abuse and Mental Health Services Administration",
+    "signals": [
+     "the frame's home surface for the body is `https://www.samhsa.gov/about-us/who-we-are/offices-centers/cbhsq`, a section of `www.samhsa.gov` rather than its root"
+    ],
+    "cells": {}
+   },
+   {
+    "body": "SOI",
+    "host": "www.irs.gov",
+    "answers_for": "Internal Revenue Service",
+    "signals": [
+     "the frame's home surface for the body is `https://www.irs.gov/statistics/soi-tax-stats-statistics-of-income`, a section of `www.irs.gov` rather than its root"
+    ],
+    "cells": {}
+   }
+  ]
+ },
+ "legs": [
+  "A1",
+  "A2",
+  "A3",
+  "A6",
+  "A8",
+  "A9",
+  "B3",
+  "D1",
+  "D4",
+  "F4",
+  "B1",
+  "B2",
+  "B4",
+  "B5",
+  "D2",
+  "D3",
+  "G4"
+ ],
+ "rows": [
+  {
+   "agency": "CENSUS",
+   "surface": "scan-census-flagship-1-surveys-programs",
+   "url": "https://www.census.gov/programs-surveys.html",
+   "declared": true,
+   "verdicts": {
+    "A1": "error",
+    "A2": "fail",
+    "A3": "error",
+    "A6": "fail",
+    "A8": "fail",
+    "A9": "pass",
+    "B3": "fail",
+    "D1": "fail",
+    "D4": "fail",
+    "F4": "fail",
+    "B1": "fail",
+    "B2": "fail",
+    "B4": "fail",
+    "B5": "fail",
+    "D2": "fail",
+    "D3": "fail",
+    "G4": "fail"
+   },
+   "finding_ids": {
+    "A1": "fnd_ac81a0af6c15e1f00cc48756",
+    "A2": "fnd_4f40a3ac7ef3fb43bf969619",
+    "A3": "fnd_5a1df95f495e56df349d8515",
+    "A6": "fnd_d0a8fbe58dbafae34c6dde9e",
+    "A8": "fnd_aa571ac66b0f6f899051c071",
+    "A9": "fnd_f34f7518be3f43d80aa1220a",
+    "B3": "fnd_f9c45a393bbd62b77b5311c1",
+    "D1": "fnd_b440afc82b04c73371d97cc1",
+    "D4": "fnd_0d54db7e9e95192ea4dda5db",
+    "F4": "fnd_db1d1a56563d838030103175",
+    "B1": "fnd_8d2f6c712254c5c88445d8d3",
+    "B2": "fnd_eba07d8f52a23c4dd1c6f51e",
+    "B4": "fnd_734b78bd82005d074debfc67",
+    "B5": "fnd_bbee1a37f79da2b728a2289e",
+    "D2": "fnd_4ac4efb2f5087b1735008d56",
+    "D3": "fnd_e8006351e75dad6f6abf3e71",
+    "G4": "fnd_632203cbfe0aef44feec8146"
+   },
+   "marks": {
+    "A9": "frontier"
+   }
+  },
+  {
+   "agency": "CENSUS",
+   "surface": "scan-census-flagship-2-american-community-survey-acs",
+   "url": "https://www.census.gov/programs-surveys/acs.html",
+   "declared": true,
+   "verdicts": {
+    "A1": "error",
+    "A2": "fail",
+    "A3": "error",
+    "A6": "fail",
+    "A8": "fail",
+    "A9": "pass",
+    "B3": "fail",
+    "D1": "fail",
+    "D4": "fail",
+    "F4": "fail",
+    "B1": "fail",
+    "B2": "fail",
+    "B4": "fail",
+    "B5": "fail",
+    "D2": "fail",
+    "D3": "fail",
+    "G4": "fail"
+   },
+   "finding_ids": {
+    "A1": "fnd_8b2abc97f85d7d977c042f32",
+    "A2": "fnd_133faa4c5362db4de23d1e97",
+    "A3": "fnd_889c46a26cd07e6696bad85a",
+    "A6": "fnd_e00d9c899bd9c43abcbcae10",
+    "A8": "fnd_07c471843aa55e13f05e8009",
+    "A9": "fnd_03238ba95f1c19b9a63df73d",
+    "B3": "fnd_38fa0bc57709b4de3e3dff25",
+    "D1": "fnd_a6ea5b3a99c17b217b6479fe",
+    "D4": "fnd_ed9a82a34db5ec49f7b88b0f",
+    "F4": "fnd_21ba051d81a3fad15610ac3e",
+    "B1": "fnd_2c153354f9074b864a433d35",
+    "B2": "fnd_94c6b9f02cf106f3bec47c10",
+    "B4": "fnd_b8ccd3ec23a29e002877464c",
+    "B5": "fnd_bbee1a37f79da2b728a2289e",
+    "D2": "fnd_c9e30529152c3973aff0f3bd",
+    "D3": "fnd_841c900603476b8f9dd5133e",
+    "G4": "fnd_6cfa2dcfa23eefe4cf947d08"
+   },
+   "marks": {
+    "A9": "frontier"
+   }
+  }
+ ]
+}

@@ -808,6 +808,10 @@ def run_cycle(params: dict, tgts: list, controls: tuple, fetcher, *, task: str,
         # these from the payload (`cc_tasks/2026-09-18_manners_status_and_b5_control.md`
         # decision 1); an `unreachable` netloc is one every other fetch to was refused.
         "robots_log": fetcher.robots_log,
+        # One line per HTTP exchange (`manners.Fetcher.request_log`): time, host, path, method,
+        # status, bytes. Recorded for `scripts/traffic_summary.py` and read by no rule or
+        # re-derivation (`cc_tasks/2026-12-10_AR-005_…` Part A). Controls excluded, as above.
+        "request_log": fetcher.request_log,
         "legs_erroring_on_every_surface": [l for l, n in by_leg_err.items()
                                            if rows and n == len(rows)],
         "body_legs": list(BODY_LEGS),
@@ -930,7 +934,7 @@ def main_frame(a, params: dict) -> int:
         STATE_DIR, _model.EVIDENCE_ROOT = prev_state, prev_root
     where["latest"].write_text(cycle + "\n", encoding="utf-8")
     print(json.dumps({k: v for k, v in summary.items()
-                      if k not in ("matrix", "findings_detail", "observations_detail",
+                      if k not in ("matrix", "findings_detail", "observations_detail", "request_log",
                                    "control_findings_detail")}, indent=1, default=str))
     print(f"-> {_shown(payload_path)}", file=sys.stderr)
     return 0
@@ -1108,7 +1112,7 @@ def main(argv=None) -> int:
     cycle_out, _ = out_paths(params, cycle)
     write_payload(cycle_out, summary, params)
     print(json.dumps({k: v for k, v in summary.items()
-                      if k not in ("matrix", "findings_detail", "observations_detail",
+                      if k not in ("matrix", "findings_detail", "observations_detail", "request_log",
                                    "control_findings_detail")}, indent=1))
     print(f"-> {cycle_out.relative_to(REPO)}", file=sys.stderr)
     return 0

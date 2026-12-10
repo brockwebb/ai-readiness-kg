@@ -185,6 +185,16 @@ class Fetcher:
         #: payload carries it, so the template's manners gate can replay each decision from the
         #: cycle's own record rather than trusting that the fetcher took it.
         self.robots_log: list = []
+        #: One line per HTTP exchange this fetcher made: wall-clock time issued, host, path,
+        #: method, status, bytes received. Recording only, read by no rule, verdict or
+        #: re-derivation (`cc_tasks/2026-12-10_AR-005_friday_demo_pack_traffic_summary_census_
+        #: run_and_the_demo_folder.md` Part A): `scripts/traffic_summary.py` reads it to say
+        #: what one run asked of a website. A redirect the HTTP client followed is a request
+        #: the server answered, so each hop in `resp.history` gets its own line; `requests`
+        #: above counts one per call and so reads lower by the redirects. `bytes` is
+        #: `num_bytes_downloaded`, the body as it came over the wire (before decompression),
+        #: which is what a browser's transfer size measures; headers are not counted.
+        self.request_log: list = []
         self.client = client or httpx.Client(
             follow_redirects=self.p["follow_redirects"],
             max_redirects=self.p["max_redirects"],
@@ -218,6 +228,34 @@ class Fetcher:
         with self._book:
             self.request_times.setdefault(host, []).append(stamp)
             self.requests[host] += 1
+
+    def _record(self, method: str, url: str, resp, issued_at: str, elapsed_ms: int) -> None:
+        """Append one `request_log` line per exchange in `resp` (its redirect hops first).
+        Called after the response is in hand; touches nothing a collector or rule reads.
+
+        A response built by hand (a test's stub client) may carry no request and no wire
+        count; it is logged against the URL asked for and the length of its body."""
+        lines = []
+        for r in list(getattr(resp, "history", None) or []) + [resp]:
+            try:
+                asked = str(r.request.url)
+            except (AttributeError, RuntimeError):   # httpx raises RuntimeError when unset
+                asked = url
+            parts = urllib.parse.urlsplit(asked)
+            got = getattr(r, "num_bytes_downloaded", None)
+            if not isinstance(got, int):
+                got = len(getattr(r, "content", b"") or b"")
+            lines.append({"issued_at": issued_at, "host": parts.netloc,
+                          "path": parts.path or "/", "method": method,
+                          "status": r.status_code, "bytes": got,
+                          "elapsed_ms": elapsed_ms})
+        with self._book:
+            self.request_log.extend(lines)
+
+    @staticmethod
+    def _wall() -> str:
+        import datetime as _dt
+        return _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="milliseconds")
 
     def _standing_interval(self) -> float:
         return 1.0 / float(self.p["requests_per_second_per_host"])
@@ -403,9 +441,11 @@ class Fetcher:
             attempts = 0
             while True:
                 self._wait(host)
+                issued = self._wall()
                 t0 = self.clock.now()
                 resp = self.client.get(url)
                 elapsed = int((self.clock.now() - t0) * 1000)
+                self._record("GET", url, resp, issued, elapsed)
                 if (resp.status_code in self.p["backoff_on_status"]
                         and attempts < self.p["max_retries"]):
                     self.clock.sleep(float(self.p["backoff_base_seconds"]) ** (attempts + 1))
@@ -435,9 +475,11 @@ class Fetcher:
         with self.host_lock(host):
             self._gate(url)
             self._wait(host)
+            issued = self._wall()
             t0 = self.clock.now()
             resp = self.client.head(url)
             elapsed = int((self.clock.now() - t0) * 1000)
+            self._record("HEAD", url, resp, issued, elapsed)
             if resp.status_code in self.params.get("link_probe", {}).get(
                     "fallback_get_on_status", []):
                 got = self.raw_get(url)
