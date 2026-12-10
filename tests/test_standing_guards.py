@@ -272,8 +272,10 @@ def test_every_stored_judgement_is_on_the_log(live):
     # composite `scan_2026-10-07_composite_d` (`cc_tasks/2026-10-07_seed_known_locations_
     # verify.md`). The ninth measurement is the first real spot cycle, `spot_census_2026-12-10`,
     # published with every Finding on the log (`cc_tasks/2026-12-10_AR-005_friday_demo_pack_
-    # traffic_summary_census_run_and_the_demo_folder.md` Part B).
-    assert a["by_kind"] == {"rejudged": 17, "measured": 9, "controls_only": 3,
+    # traffic_summary_census_run_and_the_demo_folder.md` Part B). The tenth is its rerun on
+    # Census's own hosts only, `spot_census_2026-12-10b` (`cc_tasks/2026-12-10_AR-006_the_demo_
+    # run_stays_on_census_hosts_and_the_demo_pack_reaches_main.md` Part C).
+    assert a["by_kind"] == {"rejudged": 17, "measured": 10, "controls_only": 3,
                             "composite": 3}, a["by_kind"]
     # The one cycle with Findings on legs its predecessor never judged, and how many.
     new_legs = {r["cycle"]: r["findings_on_new_legs"] for r in a["rows"]

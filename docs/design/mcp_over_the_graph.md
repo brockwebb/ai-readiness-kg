@@ -250,6 +250,29 @@ One real call each, with the answer the tool gave. Long lists are cut to 2 entri
             "cell": "CENSUS/A1"
           }
         ]
+      },
+      {
+        "cycle": "spot_census_2026-12-10b",
+        "measured_on": "2026-12-10",
+        "bodies": [
+          "CENSUS"
+        ],
+        "matrices": [
+          "docs/reports/scan_matrix_tierA_spot_census_2026-12-10b.json",
+          "docs/reports/scan_matrix_product_spot_census_2026-12-10b.json"
+        ],
+        "locators": [
+          {
+            "kind": "matrix",
+            "path": "docs/reports/scan_matrix_tierA_spot_census_2026-12-10b.json",
+            "cell": "CENSUS/A4"
+          },
+          {
+            "kind": "matrix",
+            "path": "docs/reports/scan_matrix_product_spot_census_2026-12-10b.json",
+            "cell": "CENSUS/A1"
+          }
+        ]
       }
     ],
     "note": "A spot cycle measures only the bodies it names, on request, through the same controls and rules as a full cycle. It is never the cycle of record and supersedes nothing; `get_body` shows it beside the snapshot.",

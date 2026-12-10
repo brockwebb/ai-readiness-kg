@@ -4,7 +4,7 @@
 `cc_tasks/2026-12-10_AR-005_friday_demo_pack_traffic_summary_census_run_and_the_demo_folder.md`
 Part C items 3 to 5. Writes, into `demo/2026-12-11/` (or `--out`):
 
-* `SLIDES.pptx`, three slides. Slide 1 is the USAFacts grid with the counts the DN-020 builder
+* `SLIDES.pptx`, four slides (AR-006 added slide 3 and the two figures). Slide 1 is the USAFacts grid with the counts the DN-020 builder
   reads (`readiness_rollup_build.rung_rows` over the cycle of record: checks per level, agencies
   of sixteen passing all of them). Slide 2 is the traffic comparison: one homepage visit against
   the dry run, from the two `.traffic.json` files `scripts/traffic_summary.py` wrote. Slide 3 is
@@ -47,8 +47,9 @@ import yaml  # noqa: E402
 OUT = REPO / "demo" / "2026-12-11"
 INSTRUMENT = REPO / "assessment" / "instrument"
 MANIFEST = REPO / "corpus" / "manifest.json"
-#: The run the slides and the handout quote: the dry run of 2026-12-10 (Part B).
-RUN_TRAFFIC = REPO / "state" / "spot_census_2026-12-10.traffic.json"
+#: The run the slides and the handout quote: the second run of 2026-12-10, on Census hosts only
+#: (AR-006 Part C; the first, AR-005 Part B, reached three other hosts and stays on the log).
+RUN_TRAFFIC = REPO / "state" / "spot_census_2026-12-10b.traffic.json"
 #: The body the questions are about, and the check the first question names, by its plain name
 #: as the record gives it (`rf_name_brief`), so no code is typed here.
 BODY = "CENSUS"
@@ -303,6 +304,198 @@ def pdf_text_and_pages(pdf: Path) -> tuple:
     return "\n".join(p.extract_text() or "" for p in rd.pages), len(rd.pages)
 
 
+# ------------------------------------------------------------------------------ figures
+#
+# AR-006 Part C item 4 (`cc_tasks/2026-12-10_AR-006_the_demo_run_stays_on_census_hosts_and_the_
+# demo_pack_reaches_main.md`): two figures drawn by code as SVG, with PNG copies, white ground,
+# black and grey, orange for accent, no logos, no em dashes, no "AI". The PNG is what the slides
+# carry: python-pptx 1.0.2 inserts raster pictures only, and an SVG part would need a hand-built
+# `asvg:svgBlip` extension with a PNG fallback anyway.
+
+#: The SVG-to-PNG converter (librsvg). Found on PATH; a missing one is a refusal, never a
+#: figure silently left out.
+RSVG = "rsvg-convert"
+#: PNG scale over the SVG's own size, so the slide picture stays sharp on a projector.
+PNG_ZOOM = 2
+SVG_FONT = "Calibri, Carlito, Arial, sans-serif"
+HEX_BLACK, HEX_GREY, HEX_RULE, HEX_ORANGE = "#1A1A1A", "#595959", "#BFBFBF", "#E87722"
+
+
+def _esc(s: str) -> str:
+    return (str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            .replace('"', "&quot;"))
+
+
+def _svg_text(x, y, s, *, size=16, color=HEX_BLACK, bold=False, anchor="start") -> str:
+    weight = ' font-weight="bold"' if bold else ""
+    return (f'<text x="{x:.1f}" y="{y:.1f}" font-family="{SVG_FONT}" font-size="{size}" '
+            f'fill="{color}" text-anchor="{anchor}"{weight}>{_esc(s)}</text>')
+
+
+def _rate_words(rate: float) -> str:
+    return f"about {round(rate)}" if rate >= 10 else f"about {rate:.1f}"
+
+
+def _totals_words(t: dict) -> str:
+    n, mb, s = t["requests_total"], t["bytes_total"] / 1e6, t["elapsed_seconds"]
+    secs = f"{s:.0f}" if s >= 10 else f"{s:g}"
+    return (f"{n} requests, {mb:.2f} megabytes, {secs} seconds: "
+            f"{_rate_words(n / s)} requests per second")
+
+
+def run_request_seconds(run: dict) -> list[float]:
+    """Seconds from the run's first request to each request, from the run's own request log
+    (the payload `run["source"]` names). Every mark on the lower axis is one of these."""
+    import datetime as dt
+    src = REPO / run["source"]
+    log = json.loads(src.read_text(encoding="utf-8")).get("request_log")
+    if not log:
+        raise SystemExit(f"FATAL: {run['source']} carries no request_log; the figure would "
+                         f"have nothing to draw")
+    t = sorted(dt.datetime.fromisoformat(r["issued_at"]).timestamp() for r in log)
+    if len(t) != run["requests_total"]:
+        raise SystemExit(f"FATAL: {len(t)} request-log lines against requests_total "
+                         f"{run['requests_total']} in {run['source']}")
+    return [x - t[0] for x in t]
+
+
+def traffic_svg(base: dict, run: dict, seconds: list[float]) -> str:
+    """Two time axes of one length in seconds, one above the other, as long as the run.
+
+    Top: the homepage's requests, one mark each, all inside its first `elapsed_seconds`. The
+    baseline records no time per request, so the marks are stacked inside that window and not
+    placed at times nobody measured: what the figure asserts is only that all of them fall
+    inside it, which the measurement says. Bottom: one mark per request of the run at its real
+    time, stacked where two land in the same column. One scale for both."""
+    W, X0, L = 1200, 60, 1080
+    span = max(seconds[-1], run["elapsed_seconds"], base["elapsed_seconds"])
+    T = 60 * (int(span // 60) + 1)                     # the axis ends on a whole minute
+    px = L / T
+    mark_h, gap = 2.2, 0.35
+    yT, yB = 330, 540
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="610" '
+           f'viewBox="0 0 {W} 610">', f'<rect width="{W}" height="610" fill="#FFFFFF"/>']
+
+    def axis(y):
+        out.append(f'<line x1="{X0}" y1="{y}" x2="{X0 + L}" y2="{y}" stroke="{HEX_GREY}" '
+                   f'stroke-width="1.5"/>')
+        for m in range(0, T + 1, 60):
+            x = X0 + m * px
+            out.append(f'<line x1="{x:.1f}" y1="{y}" x2="{x:.1f}" y2="{y + 6}" '
+                       f'stroke="{HEX_GREY}" stroke-width="1"/>')
+            out.append(_svg_text(x, y + 22, f"{m // 60} min", size=13, color=HEX_GREY,
+                                 anchor="middle"))
+
+    # Top: the homepage, a pile at the left edge.
+    w_top = max(base["elapsed_seconds"] * px, 2.0)
+    for i in range(base["requests_total"]):
+        y = yT - (i + 1) * (mark_h + gap)
+        out.append(f'<rect x="{X0:.1f}" y="{y:.2f}" width="{w_top:.2f}" height="{mark_h}" '
+                   f'fill="{HEX_ORANGE}"/>')
+    out.append(_svg_text(X0 + 40, 60, base["label"], size=22, bold=True))
+    out.append(_svg_text(X0 + 40, 88, f"Every request inside the first "
+                                      f"{base['elapsed_seconds']:g} seconds, piled at the left "
+                                      f"edge.", size=15, color=HEX_GREY))
+    axis(yT)
+    out.append(_svg_text(X0, yT + 50, _totals_words(base), size=17))
+
+    # Bottom: the run, one mark per request at its own time.
+    out.append(_svg_text(X0, yB - 80, "One run of the readiness diagnostic", size=22, bold=True))
+    out.append(_svg_text(X0, yB - 54, "Every request at the moment it was sent, from the "
+                                      "run's own log.", size=15, color=HEX_GREY))
+    stacks: dict = {}
+    for s in seconds:
+        col = int(s * px / 2)                       # two-pixel columns
+        k = stacks.get(col, 0)
+        stacks[col] = k + 1
+        y = yB - (k + 1) * (mark_h + gap)
+        out.append(f'<rect x="{X0 + col * 2:.1f}" y="{y:.2f}" width="1.6" height="{mark_h}" '
+                   f'fill="{HEX_BLACK}"/>')
+    axis(yB)
+    out.append(_svg_text(X0, yB + 50, _totals_words(run), size=17))
+    out.append("</svg>")
+    return "\n".join(out) + "\n"
+
+
+#: Decision support figure (Part C item 4): who asks, what they ask, how long the answer is.
+PERSONAS = [("Executive", "Where does my agency stand?", "One paragraph", 34),
+            ("Manager", "What should we fix first?", "One page", 62),
+            ("Developer", "What exactly does this check test?", "The full detail", 96)]
+
+
+def decision_support_svg() -> str:
+    W, H = 1200, 600
+    bx, by, bw, bh = 880, 40, 280, 520
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
+           f'viewBox="0 0 {W} {H}">', f'<rect width="{W}" height="{H}" fill="#FFFFFF"/>',
+           "<defs>",
+           f'<marker id="ho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" '
+           f'markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{HEX_ORANGE}"/>'
+           f"</marker>",
+           f'<marker id="hg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" '
+           f'markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{HEX_GREY}"/>'
+           f"</marker>", "</defs>",
+           f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" fill="#FFFFFF" '
+           f'stroke="{HEX_BLACK}" stroke-width="2.5"/>',
+           _svg_text(bx + bw / 2, by + bh / 2 - 6, "The framework", size=24, bold=True,
+                     anchor="middle"),
+           _svg_text(bx + bw / 2, by + bh / 2 + 24, "and the evidence", size=24, bold=True,
+                     anchor="middle")]
+    for i, (who, ask, page, ph) in enumerate(PERSONAS):
+        cy = 100 + i * 180
+        hx = 90
+        # A plain figure: head, body, arms, legs.
+        out += [f'<circle cx="{hx}" cy="{cy - 38}" r="15" fill="none" stroke="{HEX_BLACK}" '
+                f'stroke-width="2.5"/>',
+                f'<line x1="{hx}" y1="{cy - 23}" x2="{hx}" y2="{cy + 15}" stroke="{HEX_BLACK}" '
+                f'stroke-width="2.5"/>',
+                f'<line x1="{hx - 20}" y1="{cy - 8}" x2="{hx + 20}" y2="{cy - 8}" '
+                f'stroke="{HEX_BLACK}" stroke-width="2.5"/>',
+                f'<line x1="{hx}" y1="{cy + 15}" x2="{hx - 14}" y2="{cy + 42}" '
+                f'stroke="{HEX_BLACK}" stroke-width="2.5"/>',
+                f'<line x1="{hx}" y1="{cy + 15}" x2="{hx + 14}" y2="{cy + 42}" '
+                f'stroke="{HEX_BLACK}" stroke-width="2.5"/>',
+                _svg_text(hx, cy + 66, who, size=18, bold=True, anchor="middle")]
+        # The question: grey, straight from the person to the box, its words above it.
+        out += [_svg_text(160, cy - 26, f"“{ask}”", size=18, color=HEX_GREY),
+                f'<line x1="150" y1="{cy - 14}" x2="{bx - 6}" y2="{cy - 14}" '
+                f'stroke="{HEX_GREY}" stroke-width="1.5" marker-end="url(#hg)"/>']
+        # The answer: orange, from the box back to the person, a page of its length hanging
+        # from it, the page's name beside the page.
+        out.append(f'<line x1="{bx - 2}" y1="{cy + 18}" x2="158" y2="{cy + 18}" '
+                   f'stroke="{HEX_ORANGE}" stroke-width="3.5" marker-end="url(#ho)"/>')
+        px_, py_ = 560, cy + 8
+        out.append(f'<rect x="{px_}" y="{py_:.1f}" width="46" height="{ph}" fill="#FFFFFF" '
+                   f'stroke="{HEX_ORANGE}" stroke-width="2"/>')
+        for k in range(int((ph - 10) // 8)):
+            ly = py_ + 8 + k * 8
+            out.append(f'<line x1="{px_ + 7}" y1="{ly:.1f}" x2="{px_ + 39}" y2="{ly:.1f}" '
+                       f'stroke="{HEX_RULE}" stroke-width="2"/>')
+        out.append(_svg_text(px_ + 60, cy + 50, page, size=17, color=HEX_ORANGE, bold=True))
+    out.append("</svg>")
+    return "\n".join(out) + "\n"
+
+
+def svg_texts(svg: str) -> str:
+    """The words a reader sees in an SVG: its text elements, unescaped."""
+    import html
+    return "\n".join(html.unescape(t) for t in re.findall(r"<text[^>]*>(.*?)</text>", svg))
+
+
+def write_figure(svg: str, out: Path, stem: str) -> tuple[Path, Path]:
+    exe = shutil.which(RSVG)
+    if exe is None:
+        raise SystemExit(f"FATAL: {RSVG} (librsvg) is not on PATH; the PNG copies of the "
+                         f"figures cannot be made")
+    svg_path, png_path = out / f"{stem}.svg", out / f"{stem}.png"
+    svg_path.write_text(svg, encoding="utf-8")
+    r = subprocess.run([exe, "--zoom", str(PNG_ZOOM), "--background-color", "white",
+                        "-o", str(png_path), str(svg_path)], capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit(f"FATAL: {RSVG} failed on {svg_path.name}: {r.stderr[-800:]}")
+    return svg_path, png_path
+
+
 # ------------------------------------------------------------------------------ slides
 
 def _rgb(c):
@@ -359,8 +552,9 @@ def _cell_lines(c: dict, agencies: int) -> list:
     return [(checks, True), (f"{c['passing']} of {agencies} agencies pass all", False)]
 
 
-def build_slides(path: Path, g: dict, base: dict, run: dict) -> list[str]:
-    """Write the deck; return every string on it, for the plain-text check."""
+def build_slides(path: Path, g: dict, base: dict, run: dict, figures: dict) -> list[str]:
+    """Write the deck; return every string on it, for the plain-text check. `figures` is
+    `{stem: (svg path, png path, the figure's own words)}`."""
     import dn020_documents_build as N
     import traffic_summary as TS
     from pptx import Presentation
@@ -423,10 +617,11 @@ def build_slides(path: Path, g: dict, base: dict, run: dict) -> list[str]:
     rows = [line for line in TS.compare(base, run).strip().splitlines()
             if not line.startswith("|---")]
     cells = [[c.strip() for c in r.strip("|").split("|")] for r in rows]
-    tbl = s.shapes.add_table(len(cells), 3, Inches(0.6), Inches(1.6), Inches(12),
-                             Inches(0.6) * len(cells)).table
+    # AR-006 Part C item 4: the table on the left, the to-scale figure beside it on the right.
+    tbl = s.shapes.add_table(len(cells), 3, Inches(0.4), Inches(1.5), Inches(5.6),
+                             Inches(0.5) * len(cells)).table
     tbl.columns[0].width, tbl.columns[1].width, tbl.columns[2].width = (
-        Inches(4.0), Inches(4.0), Inches(4.0))
+        Inches(2.2), Inches(1.7), Inches(1.7))
     for i, row in enumerate(cells):
         for j, val in enumerate(row):
             cell = tbl.cell(i, j)
@@ -436,17 +631,27 @@ def build_slides(path: Path, g: dict, base: dict, run: dict) -> list[str]:
             tf.text = val
             for p in tf.paragraphs:
                 for r in p.runs:
-                    r.font.name, r.font.size = FONT, Pt(20 if i else 18)
+                    r.font.name, r.font.size = FONT, Pt(13 if i else 12)
                     r.font.bold = i == 0 or j == 0
                     r.font.color.rgb = _rgb(WHITE if i == 0 else BLACK)
             texts.append(val)
     note = ("The homepage: one load in Chrome, read from the browser. The run: every request "
             "counted from the run's own log. The diagnostic waits at least one second between "
             "requests to the same site, on purpose.")
-    _text(s, Inches(0.6), Inches(5.9), Inches(12), Inches(1.0), note, size=14, color=GREY)
+    _text(s, Inches(0.4), Inches(6.3), Inches(12.5), Inches(1.0), note, size=14, color=GREY)
     texts.append(note)
+    s.shapes.add_picture(str(figures["traffic"][1]), Inches(6.2), Inches(1.5),
+                         width=Inches(6.9))
+    texts.append(figures["traffic"][2])
 
-    # ---- slide 3 ----
+    # ---- slide 3: decision support (AR-006 Part C item 4) ----
+    s = prs.slides.add_slide(blank)
+    title(s, "Ask in plain language, get an answer at your level")
+    s.shapes.add_picture(str(figures["decision_support"][1]), Inches(1.2), Inches(1.5),
+                         height=Inches(5.7))
+    texts.append(figures["decision_support"][2])
+
+    # ---- slide 4 ----
     s = prs.slides.add_slide(blank)
     title(s, "What comes next")
     line = "A standard decision report in a fixed format, the same every time."
@@ -475,12 +680,18 @@ def build(out: Path = OUT, run_traffic: Path = RUN_TRAFFIC) -> dict:
     md_path.write_text(md, encoding="utf-8")
     render_pdf(md_path, pdf_path)
     pdf_txt, pages = pdf_text_and_pages(pdf_path)
-    slide_texts = build_slides(out / "SLIDES.pptx", g, base, run)
+    figures = {}
+    for stem, svg in (("traffic", traffic_svg(base, run, run_request_seconds(run))),
+                      ("decision_support", decision_support_svg())):
+        svg_path, png_path = write_figure(svg, out, stem)
+        figures[stem] = (svg_path, png_path, svg_texts(svg))
+    slide_texts = build_slides(out / "SLIDES.pptx", g, base, run, figures)
 
     failures = []
     if pages > 2:
         failures.append(f"HANDOUT.pdf is {pages} pages, at most 2")
-    for name, text in (("HANDOUT.md", md), ("SLIDES.pptx", "\n".join(slide_texts))):
+    for name, text in (("HANDOUT.md", md), ("SLIDES.pptx", "\n".join(slide_texts)),
+                       *((f"{k}.svg", v[2]) for k, v in figures.items())):
         failures += [f"{name}: {h}" for h in plain_hits(text)]
     for src in COPIES:
         if not src.exists():
@@ -503,7 +714,7 @@ def main(argv=None) -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--run-traffic", default=str(RUN_TRAFFIC),
-                    help="the run's .traffic.json (default: the 2026-12-10 dry run)")
+                    help="the run's .traffic.json (default: the second 2026-12-10 run, Census hosts only)")
     a = ap.parse_args(argv)
     report = build(Path(a.out), Path(a.run_traffic).resolve())
     print(json.dumps(report, indent=1))

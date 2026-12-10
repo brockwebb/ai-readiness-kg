@@ -1,7 +1,11 @@
 # Run sheet: the readiness diagnostic, ten minutes
 
+## What the hand check is
+
+One check of the diagnostic does nothing more than read a public file, the one every website publishes for programs that visit it. You do the same thing by hand in Chrome, so the room sees there is nothing hidden. The file is https://www.census.gov/robots.txt, and the line to point at is the one that starts with SITEMAP, near the end.
+
 Before the room: open Terminal in the ai-readiness-kg folder, Chrome, Claude Desktop, SLIDES.pptx.
-The run takes about seven minutes. Yesterday it took 6 minutes 54 seconds.
+The run takes about seven minutes. Yesterday's practice run took 6 minutes 51 seconds.
 
 **0:00** Terminal. Paste this line, press Return, and leave it running:
 
@@ -19,13 +23,13 @@ Say: "Three tracks, three levels each, the basics first. Every check has its pla
 
 **4:00** Terminal. It is still running: one line per page checked, at one request a second.
 Chrome: open https://www.census.gov/ with developer tools on the Network tab (Option, Command, I). Point at the request count at the bottom.
-Slide 2. Say: "One run asks for about three homepage visits' worth, spread over five minutes. The homepage asks for its files all at once, in under three seconds."
+Slide 2. Say: "One run asks for about three homepage visits' worth of requests, spread over five minutes, about one a second. The homepage asks for its files all at once, in under three seconds."
 
 **6:00** Claude Desktop. Paste the three questions in QUESTIONS.md, one at a time.
 Say: "Decision support: plain questions, answers from the record, with sources."
 
-**9:00** Terminal: today's last table, the count and the time. Then slide 3.
-Say: "Next: a standard decision report in a fixed format, the same every time."
+**9:00** Terminal: the last table and the last lines, the websites it contacted. Say: "Census's own sites, and nothing else." Then slide 3, then slide 4.
+Say: "Plain questions, answers at each reader's level. Next: a standard decision report in a fixed format, the same every time."
 
 ## If something breaks
 

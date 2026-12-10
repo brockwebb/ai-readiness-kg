@@ -4,7 +4,7 @@ Friday demo, 11 December 2026. To start the run, paste this line in Terminal, in
 
 - RUNSHEET.md: the ten minutes, minute by minute.
 - QUESTIONS.md: the three questions to paste into Claude Desktop.
-- SLIDES.pptx: three slides. HANDOUT.pdf: the questions answered, two pages, the backup.
-- dry_run_output.txt: the run of 10 December, if the live one fails.
+- SLIDES.pptx: four slides; traffic and decision_support, as .svg and .png: its two figures. HANDOUT.pdf: the backup.
+- dry_run_output.txt: the run of 10 December on Census's own sites, if the live one fails.
 - ICSP_SI_Readiness_One_Page.pdf, SI_Readiness_Working_Group_Explainer.pdf, 3.png: earlier papers.
 - run_census.sh and the two traffic files: the run and the homepage numbers it is compared with.

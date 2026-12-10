@@ -1,51 +1,54 @@
-Started:  12:51:32 EST, Thursday 10 December 2026
+Started:  18:08:07 EST, Thursday 10 December 2026
 Running the readiness diagnostic on census.gov. Checks run first on this computer,
-then on census.gov at one request per second at most. Full log: logs/run_census_spot_census_2026-12-10.log
+then on census.gov at one request per second at most. Full log: logs/run_census_spot_census_2026-12-10b.log
 
-SPOT cycle spot_census_2026-12-10: CENSUS
-evidence staged in /Users/brock/GitHub/ai-readiness-kg/.claude/worktrees/clever-sprouting-wadler/state/evidence_staging/spot_census_2026-12-10
+SPOT cycle spot_census_2026-12-10b: CENSUS
+CONTACT SCOPE: CENSUS on census.gov (and subdomains), plus loopback
+evidence staged in /Users/brock/GitHub/ai-readiness-kg/.claude/worktrees/gleaming-crunching-fog/state/evidence_staging/spot_census_2026-12-10b
 CONTROL GATE: PASS — both control fixtures fired and every rule returned its expected verdict; ordering not asserted (no surface was scanned in this cycle)
-  CENSUS   home       home:www.census.gov                        E F E P E F F P P P F F F F F F F F F F F
-  CENSUS   flagship   scan-census-flagship-1-surveys-programs    E F E P E F F P P P F F F F F F F F F F F F
-  CENSUS   flagship   scan-census-flagship-2-american-communit   E F E P E F F P E P F F F F F F F F F F F F
-  CENSUS   machine    scan-census-machine                        E F E P E F F P P P F F F F F F F F F F F F
+  CENSUS   home       home:www.census.gov                        E F E P E F F P P P F F E F E E E E F F F
+  CENSUS   flagship   scan-census-flagship-1-surveys-programs    E F E P E F F P P P F F E F F E E E E F F F
+  CENSUS   flagship   scan-census-flagship-2-american-communit   E F E P E F F P E P F F E F F E E E E F F F
+  CENSUS   machine    scan-census-machine                        E F E P E F F P P P F F E F F E E E E F F F
   CENSUS   well_known host:www.census.gov                        A12=P
--> state/spot_census_2026-12-10.json
 
-Finished: 12:58:26 EST
-Elapsed:  6 min 54 s (from start, including the checks run on this computer first)
+Finished: 18:14:58 EST
+Elapsed:  6 min 51 s (from start, including the checks run on this computer first)
 
 Method: Counted from the run's request log: one line per request the diagnostic sent, redirects included. Bytes are file bytes received; headers not counted.
 
-# One run of the readiness diagnostic on CENSUS
+# One run of the readiness diagnostic on the Census Bureau
 
 | | |
 |---|---|
-| Started | 2026-12-10T17:53:16.407+00:00 |
-| Finished | 2026-12-10T17:58:26.575+00:00 |
-| Seconds, first request to last response | 310.168 |
-| Requests | 323 |
-| Hosts contacted | 6 |
-| Megabytes received | 14.26 |
-| Mean requests per second | 1.04 |
-| Peak requests in any one second | 4 |
+| Started | 2026-12-10T23:09:56.211+00:00 |
+| Finished | 2026-12-10T23:14:57.839+00:00 |
+| Seconds, first request to last response | 301.628 |
+| Requests | 308 |
+| Hosts contacted | 3 |
+| Megabytes received | 6.97 |
+| Mean requests per second | 1.02 |
+| Peak requests in any one second | 3 |
 | Identified itself as | ai-readiness-kg-scanner/0.2 (+https://github.com/brockwebb/ai-readiness-kg) |
 
 | Host | Requests | Megabytes |
 |---|---:|---:|
-| api.census.gov | 29 | 5.08 |
-| catalog.data.gov | 5 | 0.17 |
+| api.census.gov | 29 | 4.95 |
 | data.census.gov | 14 | 0.00 |
-| nces.ed.gov | 1 | 0.00 |
-| www.census.gov | 265 | 2.01 |
-| www.commerce.gov | 9 | 6.99 |
+| www.census.gov | 265 | 2.02 |
 
 One visit to the homepage, against one run of the diagnostic:
 
-| | One visit to the census.gov homepage | One run of the readiness diagnostic on CENSUS |
+| | One visit to the census.gov homepage | One run of the readiness diagnostic on the Census Bureau |
 |---|---:|---:|
-| Requests | 110 | 323 |
-| Hosts contacted | 13 | 6 |
-| Megabytes | 4.99 | 14.26 |
-| Seconds | 2.7 | 310.2 |
-| Peak requests per second | not measured | 4 |
+| Requests | 110 | 308 |
+| Hosts contacted | 13 | 3 |
+| Megabytes | 4.99 | 6.97 |
+| Seconds | 2.7 | 301.6 |
+| Average requests per second | 40.7 | 1.0 |
+| Peak requests per second | not measured | 3 |
+
+Websites this run contacted:
+  api.census.gov  (29 requests)
+  data.census.gov  (14 requests)
+  www.census.gov  (265 requests)

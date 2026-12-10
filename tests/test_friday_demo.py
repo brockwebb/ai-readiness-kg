@@ -38,7 +38,8 @@ def test_a_reader_meets_no_code_id_hash_or_em_dash(name):
 def test_the_slides_carry_no_code_id_or_hash():
     pptx = pytest.importorskip("pptx")
     prs = pptx.Presentation(str(DEMO / "SLIDES.pptx"))
-    assert len(prs.slides) == 3
+    # AR-006 Part C item 4: the decision-support slide is slide 3, "What comes next" slide 4.
+    assert len(prs.slides) == 4
     text = []
     for s in prs.slides:
         for sh in s.shapes:
@@ -47,6 +48,26 @@ def test_the_slides_carry_no_code_id_or_hash():
             if getattr(sh, "has_table", False) and sh.has_table:
                 text += [c.text for r in sh.table.rows for c in r.cells]
     assert F.plain_hits("\n".join(text)) == []
+
+
+@pytest.mark.parametrize("stem", ["traffic", "decision_support"])
+def test_the_figures_exist_as_svg_and_png_and_carry_no_code_id_or_hash(stem):
+    """AR-006 Part C items 4 and 5: both figures, drawn as SVG with a PNG beside each, and the
+    words on them held to the same rule as every other file in the folder."""
+    svg = (DEMO / f"{stem}.svg").read_text(encoding="utf-8")
+    assert (DEMO / f"{stem}.png").stat().st_size > 0
+    assert F.svg_texts(svg).strip()
+    assert F.plain_hits(F.svg_texts(svg)) == []
+
+
+def test_the_traffic_figure_has_one_mark_per_request_of_the_run_it_names():
+    """Drawn to scale from the data: one mark per request of each side, no more, no fewer."""
+    import json
+    svg = (DEMO / "traffic.svg").read_text(encoding="utf-8")
+    run = json.loads(F.RUN_TRAFFIC.read_text(encoding="utf-8"))
+    base = json.loads((DEMO / "homepage_baseline.traffic.json").read_text(encoding="utf-8"))
+    assert svg.count(f'fill="{F.HEX_ORANGE}"/>') == base["requests_total"]
+    assert svg.count(f'fill="{F.HEX_BLACK}"/>') == run["requests_total"]
 
 
 def test_the_plain_text_check_can_fail():

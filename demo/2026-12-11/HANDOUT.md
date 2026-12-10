@@ -20,12 +20,12 @@ Declare the terms for SI training and SI input in robots.txt, which takes hours 
 
 | | One visit to the census.gov homepage | One run of the readiness diagnostic on the Census Bureau |
 |---|---:|---:|
-| Requests | 110 | 323 |
-| Hosts contacted | 13 | 6 |
-| Megabytes | 4.99 | 14.26 |
-| Seconds | 2.7 | 310.2 |
+| Requests | 110 | 308 |
+| Hosts contacted | 13 | 3 |
+| Megabytes | 4.99 | 6.97 |
+| Seconds | 2.7 | 301.6 |
 | Average requests per second | 40.7 | 1.0 |
-| Peak requests per second | not measured | 4 |
+| Peak requests per second | not measured | 3 |
 
 The diagnostic waits at least one second between requests to the same site, on purpose.
 
