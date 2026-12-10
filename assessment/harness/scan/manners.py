@@ -143,10 +143,16 @@ class Fetcher:
     `tests/test_parallel_hosts.py` drives one client from several workers.
     """
 
-    def __init__(self, params: dict, client=None, clock=None) -> None:
+    def __init__(self, params: dict, client=None, clock=None, contact_scope=None) -> None:
         """`clock` defaults to the real one. A caller that wants virtual time passes it here
         and nowhere else; `run.py::main` does not accept one, so a cycle against real hosts
-        cannot be constructed unthrottled (`cc_tasks/2026-09-10_virtual_time.md` decision 1)."""
+        cannot be constructed unthrottled (`cc_tasks/2026-09-10_virtual_time.md` decision 1).
+
+        `contact_scope` is None (every host the collectors name may be contacted, as before) or
+        `{"bodies": [...], "site_keys": [...], "loopback": [...]}`: the hosts this run may
+        contact, which `run.py --agency-hosts-only` builds from the frame (AR-006 Part B). A
+        URL outside it raises `OutsideBodyHosts` before its robots read and before any request;
+        a redirect hop outside it is refused before it is sent."""
         import httpx
         from .clock import REAL
         self.p = params["manners"]
@@ -203,6 +209,58 @@ class Fetcher:
                                   write=self.p["read_timeout_seconds"],
                                   pool=self.p["read_timeout_seconds"]),
             headers={"User-Agent": self.p["user_agent"]})
+        #: AR-006 Part B. None means no bound, and then nothing below runs: the behaviour of a
+        #: run without `--agency-hosts-only` is exactly what it was.
+        self.contact_scope = contact_scope
+        #: Per thread, the responses of the exchange in flight, so a redirect chain refused at
+        #: a hop still logs the hops the server did answer (`_record_responses`).
+        self._hops = threading.local()
+        if contact_scope is not None:
+            # httpx calls request hooks before EVERY request it sends, redirect hops included,
+            # and response hooks after every response; an exception in a hook propagates out of
+            # `client.get`. That is the one place a followed redirect can be stopped before it
+            # leaves this machine without changing how redirects are followed.
+            hooks = dict(self.client.event_hooks)
+            hooks["request"] = list(hooks.get("request") or []) + [self._scope_request_hook]
+            hooks["response"] = list(hooks.get("response") or []) + [self._scope_response_hook]
+            self.client.event_hooks = hooks
+
+    # ---------------------------------------------------------------- scope (AR-006)
+    def in_scope(self, url_or_host: str) -> bool:
+        """Whether this run may contact the URL's host: always without a scope; with one, a
+        loopback host or a host on one of the body's sites (`same_site`, RFC 6265 §5.1.3)."""
+        if self.contact_scope is None:
+            return True
+        host = netloc_of(url_or_host)
+        if host in set(self.contact_scope.get("loopback") or ()):
+            return True
+        return any(same_site(host, k) for k in self.contact_scope.get("site_keys") or ())
+
+    def _check_scope(self, url: str) -> None:
+        from .errors import OutsideBodyHosts, note_for
+        if not self.in_scope(url):
+            raise OutsideBodyHosts(f"{url} ({note_for('outside_body_hosts')})")
+
+    def _scope_request_hook(self, request) -> None:
+        self._check_scope(str(request.url))
+
+    def _scope_response_hook(self, response) -> None:
+        hops = getattr(self._hops, "list", None)
+        if hops is not None:
+            hops.append(response)
+
+    def _send(self, method: str, url: str, issued: str, t0: float):
+        """`client.get`/`client.head`, logging the answered hops of a chain the scope cut."""
+        from .errors import OutsideBodyHosts
+        self._hops.list = []
+        try:
+            return (self.client.get if method == "GET" else self.client.head)(url)
+        except OutsideBodyHosts:
+            elapsed = int((self.clock.now() - t0) * 1000)
+            self._record_responses(method, url, self._hops.list, issued, elapsed)
+            raise
+        finally:
+            self._hops.list = None
 
     # ---------------------------------------------------------------- locks
     def host_lock(self, netloc: str):
@@ -235,8 +293,13 @@ class Fetcher:
 
         A response built by hand (a test's stub client) may carry no request and no wire
         count; it is logged against the URL asked for and the length of its body."""
+        self._record_responses(method, url, list(getattr(resp, "history", None) or []) + [resp],
+                               issued_at, elapsed_ms)
+
+    def _record_responses(self, method: str, url: str, responses: list, issued_at: str,
+                          elapsed_ms: int) -> None:
         lines = []
-        for r in list(getattr(resp, "history", None) or []) + [resp]:
+        for r in responses:
             try:
                 asked = str(r.request.url)
             except (AttributeError, RuntimeError):   # httpx raises RuntimeError when unset
@@ -375,6 +438,9 @@ class Fetcher:
         records `f"{type(exc).__name__}: {exc}"` then carries the reason on the Observation.
         """
         from .errors import RobotsDisallowed
+        # AR-006 Part B: before the robots read, so a host outside the scope does not get
+        # even its robots.txt asked for.
+        self._check_scope(url)
         self.ensure_robots(url)
         # Decision 2 of `cc_tasks/2026-10-11_manners_honours_crawl_delay.md`. Before
         # `allowed()` and over the carve-out, like an unreachable robots.txt: the ceiling is
@@ -443,7 +509,7 @@ class Fetcher:
                 self._wait(host)
                 issued = self._wall()
                 t0 = self.clock.now()
-                resp = self.client.get(url)
+                resp = self._send("GET", url, issued, t0)
                 elapsed = int((self.clock.now() - t0) * 1000)
                 self._record("GET", url, resp, issued, elapsed)
                 if (resp.status_code in self.p["backoff_on_status"]
@@ -477,7 +543,7 @@ class Fetcher:
             self._wait(host)
             issued = self._wall()
             t0 = self.clock.now()
-            resp = self.client.head(url)
+            resp = self._send("HEAD", url, issued, t0)
             elapsed = int((self.clock.now() - t0) * 1000)
             self._record("HEAD", url, resp, issued, elapsed)
             if resp.status_code in self.params.get("link_probe", {}).get(

@@ -588,6 +588,29 @@ def canonical_bodies(params: dict, bodies) -> list:
     return sorted({r["agency"] for r in rows_of_bodies(doc["rows"], bodies)})
 
 
+#: The loopback names a scoped run may still contact: the control fixtures are served there.
+LOOPBACK_HOSTS = ("127.0.0.1", "localhost", "::1")
+
+
+def body_contact_scope(params: dict, bodies) -> dict:
+    """The hosts a `--agency-hosts-only` spot may contact, read from the frame DataFile
+    (AR-006 Part B): each named body's roster hosts reduced to their site keys (`hosts[].site_key`,
+    DD-063), which `manners.same_site` matches by RFC 6265 domain-match as the frame's own
+    `site_bound` declares. For CENSUS that is `census.gov`: www, api, data and www2 all match.
+    A body the frame gives no host is a refusal, never an empty scope that would contact
+    nothing and report it as a measurement."""
+    doc = json.loads((STATE_DIR / f"{params['cycle']['targets']}.json").read_text(
+        encoding="utf-8"))
+    want = {b.upper() for b in bodies}
+    keys = sorted({h["site_key"] for h in doc["hosts"]
+                   if str(h.get("agency", "")).upper() in want and h.get("site_key")})
+    if not keys:
+        raise SystemExit(f"REFUSING: the frame {params['cycle']['targets']} declares no host for "
+                         f"{sorted(want)}; --agency-hosts-only would have nothing to contact")
+    return {"bodies": sorted(bodies), "site_keys": keys, "loopback": list(LOOPBACK_HOSTS),
+            "frame": params["cycle"]["targets"], "site_bound": doc.get("site_bound")}
+
+
 def surfaces() -> list:
     """Back-compatible alias for the scaffold's name."""
     from scan import load_params
@@ -812,6 +835,10 @@ def run_cycle(params: dict, tgts: list, controls: tuple, fetcher, *, task: str,
         # status, bytes. Recorded for `scripts/traffic_summary.py` and read by no rule or
         # re-derivation (`cc_tasks/2026-12-10_AR-005_…` Part A). Controls excluded, as above.
         "request_log": fetcher.request_log,
+        # AR-006 Part B: present only on a `--agency-hosts-only` run, so a payload without the
+        # option is byte-for-byte the shape it always was.
+        **({"contact_scope": fetcher.contact_scope}
+           if getattr(fetcher, "contact_scope", None) is not None else {}),
         "legs_erroring_on_every_surface": [l for l, n in by_leg_err.items()
                                            if rows and n == len(rows)],
         "body_legs": list(BODY_LEGS),
@@ -979,6 +1006,14 @@ def main(argv=None) -> int:
                          "the frame gives those surfaces runs, controls first. The payload is "
                          "state/spot_<body>_<YYYY-MM-DD>.json (spot_multi_… for several) and is "
                          "never the report's snapshot. cc_tasks/2026-09-19_spot_scan.md")
+    ap.add_argument("--agency-hosts-only", action="store_true",
+                    help="with --target: contact only the hosts of the named bodies, as the "
+                         "frame declares them (its site keys, RFC 6265 domain-match), plus "
+                         "loopback for the controls. A check whose evidence lives elsewhere "
+                         "is not attempted and is recorded `outside_body_hosts` (could not "
+                         "look, never a fail); a redirect that leaves those hosts is not "
+                         "followed. cc_tasks/2026-12-10_AR-006_the_demo_run_stays_on_census_"
+                         "hosts_and_the_demo_pack_reaches_main.md Part B")
     ap.add_argument("--rerun", default="", metavar="LETTER",
                     help="DD-041's rerun letter for a second spot of the same scope on the "
                          "same UTC day (b, c, …), or a second --frame run of one day")
@@ -1019,6 +1054,14 @@ def main(argv=None) -> int:
     elif a.rerun:
         raise SystemExit("REFUSING: --rerun names a second SPOT of one day; a frame cycle's "
                          "name is `params.cycle.name`")
+    if a.agency_hosts_only and not spot_targets:
+        raise SystemExit("REFUSING: --agency-hosts-only bounds a SPOT cycle to the bodies it "
+                         "names; give --target")
+    contact_scope = body_contact_scope(params, spot_targets) if a.agency_hosts_only else None
+    if contact_scope is not None:
+        print(f"CONTACT SCOPE: {', '.join(contact_scope['bodies'])} on "
+              f"{', '.join(contact_scope['site_keys'])} (and subdomains), plus loopback",
+              file=sys.stderr)
     tgts = None if (a.controls_only or a.merge_controls) else targets(params, spot_targets)
     legs_collected, surfaces_dropped = None, None
     if a.legs:
@@ -1105,7 +1148,8 @@ def main(argv=None) -> int:
     if a.limit:
         tgts = tgts[:a.limit]
     from scan.manners import Fetcher
-    summary = run_cycle(params, tgts, (cf, e5, control_obs), Fetcher(params), task=a.task,
+    summary = run_cycle(params, tgts, (cf, e5, control_obs),
+                        Fetcher(params, contact_scope=contact_scope), task=a.task,
                         evidence_root=_staging_rel, cycle=cycle, spot_targets=spot_targets,
                         legs_collected=legs_collected, surfaces_dropped=surfaces_dropped,
                         pages_from=pages_from)

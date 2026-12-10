@@ -69,7 +69,7 @@ flowchart TB
 
 | box | code |
 |---|---|
-| scan harness (run.py) | `assessment/harness/scan/run.py:675` |
+| scan harness (run.py) | `assessment/harness/scan/run.py:698` |
 | event log shards events/*.jsonl | `kg/eventlog.py:100` |
 | build_projection.py: KG labels | `scripts/build_projection.py:587` |
 | publish.py --project: Observation/Finding/Rule | `assessment/harness/scan/publish.py:558` |

@@ -508,8 +508,11 @@ def test_every_error_class_on_this_cycle_is_grounded_in_recorded_text_or_a_statu
     payload = json.loads(path.read_text(encoding="utf-8"))
     # `unprobed_over_cap` joined with generation 14 (`cc_tasks/2026-10-06_absence_verdicts_
     # rules.md`): a link the cap left unprobed is recorded and never requested.
+    # `outside_body_hosts` joined with AR-006 Part B: a host outside the body's own, not
+    # contacted by a run started with `--agency-hosts-only`.
     assert set(scan_errors.NOT_REQUESTED) == {"robots_disallowed", "off_host",
-                                            "sitemap_off_site", "unprobed_over_cap"}, (
+                                            "sitemap_off_site", "unprobed_over_cap",
+                                            "outside_body_hosts"}, (
         "the classes recorded without a request changed; this test's exemption follows them")
     ungrounded = []
     for o in payload["observations_detail"]:

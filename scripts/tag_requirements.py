@@ -339,6 +339,11 @@ UNMAPPED_ERROR_CLASSES = {
     "unprobed_over_cap": ("the link was left unprobed by this harness's own per-surface "
                           "request bound; what unlocks it is a collection that probes it, "
                           "which is the project's cap or rescan, not a grant or a tool"),
+    # AR-006 Part B: a run started with `--agency-hosts-only` chose not to contact a host
+    # outside the body's own. Nothing the body holds stands in the way.
+    "outside_body_hosts": ("the run was bounded to the agency's own hosts and this evidence "
+                           "lives on another site; what unlocks it is a run without that "
+                           "bound, not a grant or a tool"),
 }
 
 # ------------------------------------------------------------------------------- the scope

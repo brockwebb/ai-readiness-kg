@@ -141,6 +141,21 @@ CLASSES: dict = {
     "unknown": {"kind": BLIND, "requested": True,
                 "note": "the map does not name this failure; counted and reported per cycle, "
                         "never absorbed into a neighbour"},
+    # `cc_tasks/2026-12-10_AR-006_the_demo_run_stays_on_census_hosts_and_the_demo_pack_reaches_
+    # main.md` Part B. Recorded only by a run started with `--agency-hosts-only`: the run may
+    # contact the hosts of the body it names, as the frame declares them, and loopback, and
+    # nothing else. A check whose evidence lives elsewhere (the department's data inventory,
+    # the federal data catalog, a link that redirects off the agency's site) is not attempted.
+    # BLIND, so every rule reads it the way it reads any page nobody looked at: `error`, "could
+    # not tell", never `fail` and never counted against the body. Not SCOPE: `off_host` is
+    # SCOPE because a link to somebody else's server is no answer about the product, which can
+    # turn into a `fail`; here the run CHOSE not to look at evidence the check is about, which
+    # is blind by DN-012 d1's reading. The class is new so the record says why in its own
+    # words; reusing `robots_disallowed` would have filed a robots refusal nobody made.
+    "outside_body_hosts": {"kind": BLIND, "requested": False,
+                           "note": "not run: this check reads a site outside the agency's own "
+                                   "(the department's data inventory, the federal data "
+                                   "catalog)"},
 }
 
 ERROR_CLASSES = tuple(CLASSES)
@@ -223,7 +238,16 @@ BY_EXCEPTION_TYPE = {
     # filed as `unknown` — a class that means "the map does not name this failure", which
     # would be false.
     "RobotsDisallowed": "robots_disallowed",
+    # Raised by `manners.Fetcher` under `--agency-hosts-only` before any request to a host
+    # outside the body's own, including a redirect hop (AR-006 Part B).
+    "OutsideBodyHosts": "outside_body_hosts",
 }
+
+
+class OutsideBodyHosts(Exception):
+    """The URL's host is not one of the body's own hosts under `--agency-hosts-only`, so no
+    request was made. Not a subclass of `RobotsDisallowed`: `classify_exception` maps by type
+    name, and a subclass caught as its parent somewhere would be filed as a robots refusal."""
 
 
 class RobotsDisallowed(Exception):

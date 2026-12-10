@@ -150,8 +150,12 @@ def test_the_closed_set_grew_and_nothing_left_it():
     # `unprobed_over_cap` joined in `cc_tasks/2026-10-06_absence_verdicts_rules.md` decision 2:
     # an on-host link past `link_probe.max_links_probed`, recorded where it used to leave no
     # record. Growth, pinned, deliberate.
+    # `outside_body_hosts` joined in `cc_tasks/2026-12-10_AR-006_the_demo_run_stays_on_census_
+    # hosts_and_the_demo_pack_reaches_main.md` Part B: a host outside the body's own, not
+    # contacted by a run started with `--agency-hosts-only`. Growth, pinned, deliberate.
     assert now - was == {"connection_reset", "refused", "unknown", "off_host",
-                         "sitemap_off_site", "redirect_loop", "unprobed_over_cap"}
+                         "sitemap_off_site", "redirect_loop", "unprobed_over_cap",
+                         "outside_body_hosts"}
 
 
 def test_the_blind_set_grew_only_by_the_new_classes():
@@ -170,8 +174,10 @@ def test_the_blind_set_grew_only_by_the_new_classes():
     assert was <= v4, f"a class stopped being blind under v4: {sorted(was - v4)}"
     # `unprobed_over_cap` (generation 14) is blind under every version: it is a NEW class, no
     # payload judged under v4 carries it, so reading it as blind there moves nothing stored.
+    # `outside_body_hosts` (AR-006) is the same case: new, blind under every version, carried by
+    # no payload judged under v4.
     assert v4 - was == {"connection_reset", "refused", "unknown", "redirect_loop",
-                        "unprobed_over_cap"}
+                        "unprobed_over_cap", "outside_body_hosts"}
     assert "robots_disallowed" not in v4, "v4's reading is what nine stored payloads were judged under"
     assert "http_4xx" not in v4
 
