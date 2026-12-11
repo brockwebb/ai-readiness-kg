@@ -39,21 +39,24 @@ class _Counting(http.server.BaseHTTPRequestHandler):
     seen: list = []          # (method, path, body bytes written)
 
     def _answer(self, with_body: bool) -> None:
+        # Each request is recorded BEFORE its response is written (AR-006). Recorded after, the
+        # client could read the last response and the test assert before this handler thread
+        # appended: the 2026-12-10 gate saw 5 of 6 at the assert and 6 in the traceback.
         if self.path == "/a":                       # one redirect hop the client follows
+            self.seen.append((self.command, self.path, 0))
             self.send_response(302)
             self.send_header("Location", "/b")
             self.send_header("Content-Length", "0")
             self.end_headers()
-            self.seen.append((self.command, self.path, 0))
             return
         body = BODIES.get(self.path, b"not found")
+        self.seen.append((self.command, self.path, len(body) if with_body else 0))
         self.send_response(200 if self.path in BODIES else 404)
         self.send_header("Content-Type", "text/plain")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         if with_body:
             self.wfile.write(body)
-        self.seen.append((self.command, self.path, len(body) if with_body else 0))
 
     def do_GET(self):        # noqa: N802
         self._answer(True)
