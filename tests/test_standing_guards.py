@@ -277,8 +277,10 @@ def test_every_stored_judgement_is_on_the_log(live):
     # run_stays_on_census_hosts_and_the_demo_pack_reaches_main.md` Part C). The eleventh is
     # `spot_census_2026-12-11`, Census run again with a collector that follows a sitemap index
     # (`cc_tasks/2026-12-11_AR-007_the_sitemap_check_follows_a_sitemap_index_and_census_is_run_
-    # again_today.md` Part B).
-    assert a["by_kind"] == {"rejudged": 17, "measured": 11, "controls_only": 3,
+    # again_today.md` Part B). The twelfth is `spot_multi_2026-12-11`, all sixteen bodies run
+    # again with that collector, each on its own hosts (`cc_tasks/2026-12-11_AR-008_all_sixteen_
+    # run_again_today_with_the_corrected_check.md` Part A).
+    assert a["by_kind"] == {"rejudged": 17, "measured": 12, "controls_only": 3,
                             "composite": 3}, a["by_kind"]
     # The one cycle with Findings on legs its predecessor never judged, and how many.
     new_legs = {r["cycle"]: r["findings_on_new_legs"] for r in a["rows"]
