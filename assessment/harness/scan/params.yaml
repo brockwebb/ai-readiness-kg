@@ -411,6 +411,23 @@ a5_discovery:
   # evidence truncation — the whole body is stored content-addressed either way — but it is
   # still a constant, and the lint was right to refuse it inside the collector.
   sample_urls_retained: 5
+  # A sitemap INDEX names more sitemaps, not pages (sitemaps.org protocol, "Using Sitemap
+  # index files"); since AR-007 (`cc_tasks/2026-12-11_AR-007_the_sitemap_check_follows_a_
+  # sitemap_index_and_census_is_run_again_today.md` Part A) the collector fetches the children.
+  # `index_children_cap` bounds the child sitemaps fetched for ONE surface, across every index
+  # it reads. The protocol sets no useful bound (an index may name 50,000 sitemaps), so this
+  # is a cost bound, grounded in the stored evidence of the cycle of record
+  # (scan_2026-09-10, read for AR-007 Part C): the indexes the sixteen bodies serve name 1, 2,
+  # 8, 9, 10, 12, 14, 56, 112 and 917 children. 60 reads every index but catalog.data.gov's
+  # (112) and www.cdc.gov's (917) in full, at one request per second at most a minute per
+  # surface; those two are recorded child by child as `unprobed_over_cap`, and the check says
+  # "could not tell" for them unless the page turns up in a child that was read. Collection
+  # stops early, for a surface, once a file read lists the page.
+  index_children_cap: 60
+  # How deep an index is followed: 1 is the declared index's children; 2 follows an index
+  # named by an index one level more (the task's rule: "followed one level more and no
+  # further"). An index at the last level has its children recorded unread.
+  index_max_depth: 2
 
 a6_markup:
   # extruct syntaxes to extract, and the types that satisfy A6.
