@@ -1,0 +1,26 @@
+{
+ "label": "One run of the readiness diagnostic on the Census Bureau",
+ "method": "Counted from the run's request log: one line per request the diagnostic sent, redirects included. Bytes are file bytes received; headers not counted.",
+ "source": "state/spot_census_2026-12-11.json",
+ "exact_count": true,
+ "started_at": "2026-12-11T14:35:33.885+00:00",
+ "ended_at": "2026-12-11T14:41:13.164+00:00",
+ "elapsed_seconds": 339.279,
+ "requests_total": 338,
+ "requests_by_host": {
+  "api.census.gov": 29,
+  "data.census.gov": 14,
+  "www.census.gov": 295
+ },
+ "hosts_contacted": 3,
+ "bytes_total": 7942209,
+ "bytes_by_host": {
+  "api.census.gov": 4850051,
+  "data.census.gov": 286,
+  "www.census.gov": 3091872
+ },
+ "mean_requests_per_second": 0.996,
+ "peak_requests_per_second": 3,
+ "user_agent": "ai-readiness-kg-scanner/0.2 (+https://github.com/brockwebb/ai-readiness-kg)",
+ "cycle": "spot_census_2026-12-11"
+}

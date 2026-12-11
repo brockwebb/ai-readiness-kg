@@ -26,7 +26,9 @@ REPO="$(cd "$HERE/../.." && pwd)"
 cd "$REPO" || exit 2
 # The interpreter that carries the harness's dependencies (CLAUDE.md "Commands").
 PY="${AIRKG_PYTHON:-/opt/anaconda3/bin/python3}"
-TASK="cc_tasks/2026-12-10_AR-006_the_demo_run_stays_on_census_hosts_and_the_demo_pack_reaches_main.md"
+# The order a run names as the one it fulfils. AR-007 (the sitemap check follows a sitemap
+# index; Census run again on 2026-12-11) is the newest order for this run; AR-006 was before it.
+TASK="cc_tasks/2026-12-11_AR-007_the_sitemap_check_follows_a_sitemap_index_and_census_is_run_again_today.md"
 mkdir -p logs
 
 # The runner names a spot by the UTC day and refuses a second one that day without a letter.
