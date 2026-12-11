@@ -23,6 +23,11 @@ The list-of-pages check was wrong for every site that uses a sitemap index, and 
 1. Carry AR-007's commits first (cherry-pick from `worktree-unified-singing-blanket`, as AR-007 carried AR-006's). If AR-007 has merged to main, there is nothing to carry. Change no code. If the run cannot be made without a code change, stop and say what and why.
 2. Run all sixteen bodies of the frame today as one run on request (the multi-body form of `run.py --target`), with the option on that keeps each body on its own hosts as the frame declares them. Hosts in parallel, the standing manners per host (robots first, the per-host gap, the declared User-Agent). Controls first. A host the frame declares that this task's Network header does not list is not contacted: record it and carry on.
 3. Re-derive (must print PASS). Then publish and project it as a run on request, never the cycle of record. If publishing would take more than ten minutes, write Part B first.
+4. Keep the run's terminal output as `demo/2026-12-11/run_all_output_2026-12-11.txt`.
+
+Acceptance:
+- `check: test -f demo/2026-12-11/run_all_output_2026-12-11.txt` passes.
+- `check: /opt/anaconda3/bin/python -m pytest tests/test_traffic_summary.py tests/test_spot_scan.py -q` passes.
 
 ## Part B: today's table
 
@@ -34,6 +39,15 @@ Write `demo/2026-12-11/all_agencies_2026-12-11.md` and the same content as `all_
 4. Three plain sentences at most on anything a presenter must know (for example, which sites refused the public client).
 
 No comparison with any earlier run appears in these files. Earlier results stay in the record as history.
+
+Acceptance:
+- `check: test -f demo/2026-12-11/all_agencies_2026-12-11.md` passes.
+- `check: test -f demo/2026-12-11/all_agencies_2026-12-11.json` passes.
+- `check: test -f demo/2026-12-11/run_census.sh` passes.
+
+## Why the checks above matter
+
+AR-005, AR-006 and AR-007 did not merge: their task files carried no `check:` line, so the dispatcher had no recorded gate and blocked each branch `ungated`. This task carries their commits (Part A step 1). Its `check:` lines are what let the dispatcher merge it, and with it the whole stack, onto main. Record each Part with `seldon dispatch part-complete` at its boundary. Do not merge, push or complete by hand.
 
 ## Done when
 
