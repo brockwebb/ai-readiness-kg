@@ -273,7 +273,8 @@ One real call each, with the answer the tool gave. Long lists are cut to 2 entri
             "cell": "CENSUS/A1"
           }
         ]
-      }
+      },
+      "… 1 more (elided by mcp/airkg_doc.py, not by the tool)"
     ],
     "note": "A spot cycle measures only the bodies it names, on request, through the same controls and rules as a full cycle. It is never the cycle of record and supersedes nothing; `get_body` shows it beside the snapshot.",
     "locators": [
