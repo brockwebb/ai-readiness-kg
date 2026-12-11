@@ -1,0 +1,127 @@
+Started:  11:22:32 EST, Friday 11 December 2026
+Running the readiness diagnostic on the sixteen agencies and units, each on its own websites.
+
+SPOT cycle spot_multi_2026-12-11: BEA, BJS, BLS, BTS, CENSUS, DRSMSU, EIA, ERS, NAHMSAPHIS, NASS, NCES, NCHS, NCSES, ORES, SAMHSACBHS, SOI
+CONTACT SCOPE: BEA, BJS, BLS, BTS, CENSUS, DRSMSU, EIA, ERS, NAHMSAPHIS, NASS, NCES, NCHS, NCSES, ORES, SAMHSACBHS, SOI on aphis.usda.gov, bea.gov, bjs.ojp.gov, bls.gov, bts.gov, cdc.gov, census.gov, eia.gov, ers.usda.gov, federalreserve.gov, irs.gov, nass.usda.gov, nces.ed.gov, ncses.nsf.gov, samhsa.gov, ssa.gov (and subdomains), plus loopback
+  SKIPPED scan-eia-flagship-2-eia-survey-forms                   robots_disallowed
+evidence staged in /Users/brock/GitHub/ai-readiness-kg/.claude/worktrees/vast-wandering-quill/state/evidence_staging/spot_multi_2026-12-11
+CONTROL GATE: PASS — both control fixtures fired and every rule returned its expected verdict; ordering not asserted (no surface was scanned in this cycle)
+  NASS     home       home:www.nass.usda.gov                     E E E F E E E E E F E E E E E E E E E F E
+  ORES     home       home:www.ssa.gov                           E E E E E E E E E E E E E E E E E E E E E
+  SAMHSACBHS home       home:www.samhsa.gov                        E F E E E E E E E E E E E F E E E E E E E
+  NASS     flagship   scan-nass-flagship-1-data-statistics       E E E F E E E E E F E E E E E E E E E E F E
+  ORES     well_known host:www.ssa.gov                           A12=F
+  SAMHSACBHS well_known host:www.samhsa.gov                        A12=F
+  BLS      home       home:www.bls.gov                           E E E E E E E E E E E E E E E E E E E E E
+  BLS      well_known host:www.bls.gov                           A12=F
+  NASS     flagship   scan-nass-flagship-2-livestock-county-es   E E E F E E E E E F E E E E E E E E E E F E
+  NASS     machine    scan-nass-machine                          E E E F E E E E E F E E E E E E E E E E F E
+  EIA      home       home:www.eia.gov                           E E E P P F F E P P F F E F E E E E F F F
+  DRSMSU   home       home:www.federalreserve.gov                E F E F F F F E P F F F E F E E E E F F P
+  NASS     well_known host:www.nass.usda.gov                     A12=N
+  BTS      home       home:www.bts.gov                           E E E E E E E P E E E E E E E E E E E E E
+  DRSMSU   well_known host:www.federalreserve.gov                A12=F
+  BJS      home       home:bjs.ojp.gov                           E E E P P F F E P P F F E F E E E E F F F
+  NCSES    home       home:ncses.nsf.gov                         E F E P P F F E P P F F E F E E E E F F F
+  BTS      well_known host:www.bts.gov                           A12=F
+  NCES     home       home:nces.ed.gov                           E F E P F F F F P P F F E F E E E E F F F
+  BEA      home       home:www.bea.gov                           E E E P F F F E P P P E E F E E E E F F F
+  NCES     well_known host:nces.ed.gov                           A12=P
+  ERS      home       home:www.ers.usda.gov                      P F E P F F F F P P F F E F E E E E F F F
+  ORES     flagship   flagship:www.ssa.gov/policy/docs/statcom   E E E E E E E E E E E E E E E E E E E E E E
+  SAMHSACBHS flagship   flagship:www.samhsa.gov/data/data-we-col   E F E E E E E E E E E E E F E E E E E E E E
+  BLS      flagship   flagship:www.bls.gov/cpi/                  E E E E E E E E E E E E E E E E E E E E E E
+  SOI      home       home:www.irs.gov                           E F E P P F F E P P F F E F E E E E F F F
+  EIA      flagship   scan-eia-flagship-1-open-data              E E E F F E E E E F E F E F E E E E E E F E
+  CENSUS   home       home:www.census.gov                        E F E P E F F P P P F F E F E E E E F F F
+  DRSMSU   flagship   flagship:www.federalreserve.gov/econres/   P F P F F P P E P F F F E F P E E E E F F P
+  BEA      flagship   scan-bea-flagship-1-interactive-data       E E E P P F F E P P P E E F F E E E E F F F
+  NCSES    flagship   scan-ncses-flagship-1-annual-business-su   P F P P P F F E F P F F E F P E E E E F F F
+  BTS      flagship   flagship:www.bts.gov/topics/national-tra   E E E E E E E P E E E E E E E E E E E E E E
+  NCHS     home       home:www.cdc.gov                           F F F P E F F P E F F F E F E E E E F F F
+  BJS      flagship   scan-bjs-flagship-1-data-by-topic          E E E P P F F E P P F F E F F E E E E F F F
+  ERS      flagship   scan-ers-flagship-1-ag-and-food-statisti   P F E P P F F F P P F F E F F E E E E F F F
+  NCES     flagship   flagship:nces.ed.gov/programs/digest/      E F E P F F F F P P F F E F F E E E E F F F
+  NAHMSAPHIS home       home:www.aphis.usda.gov                    E F P P F F F E P P F F E F E E E E F F F
+  SOI      flagship   scan-soi-flagship-1-individual-tax-stati   E F E P P F F E P P F F E F F E E E E F F F
+  NAHMSAPHIS well_known host:www.aphis.usda.gov                    A12=P
+  EIA      machine    scan-eia-machine                           E E E P F F F E F P F F E F F E E E E F F F
+  EIA      well_known host:www.eia.gov                           A12=P
+  CENSUS   flagship   scan-census-flagship-1-surveys-programs    E F E P P F F P P P F F E F F E E E E F F F
+  NCSES    machine    scan-ncses-machine                         E F E P P F F E P P F F E F F E E E E F F F
+  NCSES    well_known host:ncses.nsf.gov                         A12=P
+  BEA      flagship   scan-bea-flagship-2-news-releases          E E E P F F F E P P P E E F P E E E E F F F
+  ERS      flagship   scan-ers-flagship-2-agricultural-baselin   E F P P P F F F P P F F E F F E E E E F F F
+  BJS      flagship   scan-bjs-flagship-2-death-in-custody-rep   E E E P P F F E P P F F E F F E E E E F F F
+  BJS      well_known host:bjs.ojp.gov                           A12=P
+  SOI      flagship   scan-soi-flagship-2-business-tax-statist   P F P P P F F E P P F F E F F E E E E F F F
+  SOI      well_known host:www.irs.gov                           A12=P
+  CENSUS   flagship   scan-census-flagship-2-american-communit   E F E P P F F P E P F F E F F E E E E F F F
+  BEA      machine    scan-bea-machine                           E E E P P F F E P P P E E F F E E E E F F F
+  BEA      well_known host:www.bea.gov                           A12=P
+  ERS      machine    scan-ers-machine                           P F E P F F F F F P F F E F F E E E E F F F
+  ERS      well_known host:www.ers.usda.gov                      A12=P
+  NAHMSAPHIS flagship   flagship:www.aphis.usda.gov/aphis/ourfoc   E F P P F F F E P P F F E F F E E E E F F F
+  CENSUS   machine    scan-census-machine                        E F E P P F F P P P F F E F F E E E E F F F
+  CENSUS   well_known host:www.census.gov                        A12=P
+  NCHS     flagship   scan-nchs-flagship-1-data-briefs           E F E P E F F P E P F F E F F E E E E F F F
+  NCHS     flagship   scan-nchs-flagship-2-early-releases-of-s   E E P P E F F P E P F F E F F E E E E F F F
+  NCHS     machine    scan-nchs-machine                          E F E P E F F P E P F F E F F E E E E F F F
+  NCHS     well_known host:www.cdc.gov                           A12=P
+
+Finished: 11:37:10 EST
+Elapsed:  14 min 38 s
+Runner exit: 0
+
+Method: Counted from the run's request log: one line per request the diagnostic sent, redirects included. Bytes are file bytes received; headers not counted.
+
+# One run of the readiness diagnostic on the Bureau of Economic Analysis, Bureau of Justice Statistics, Bureau of Labor Statistics, Bureau of Transportation Statistics, Census Bureau, DRSMSU, Energy Information Administration, Economic Research Service, NAHMSAPHIS, National Agricultural Statistics Service, National Center for Education Statistics, National Center for Health Statistics, National Center for Science and Engineering Statistics, Office of Research, Evaluation, and Statistics, SAMHSACBHS, Statistics of Income Division
+
+| | |
+|---|---|
+| Started | 2026-12-11T16:24:20.373+00:00 |
+| Finished | 2026-12-11T16:37:10.127+00:00 |
+| Seconds, first request to last response | 769.754 |
+| Requests | 2976 |
+| Hosts contacted | 34 |
+| Megabytes received | 72.00 |
+| Mean requests per second | 3.87 |
+| Peak requests in any one second | 23 |
+| Identified itself as | ai-readiness-kg-scanner/0.2 (+https://github.com/brockwebb/ai-readiness-kg) |
+
+| Host | Requests | Megabytes |
+|---|---:|---:|
+| api.bls.gov | 1 | 0.00 |
+| api.census.gov | 29 | 4.99 |
+| api.eia.gov | 7 | 0.00 |
+| api.ers.usda.gov | 9 | 0.00 |
+| apps.bea.gov | 45 | 5.70 |
+| bea.gov | 1 | 0.04 |
+| bjs.ojp.gov | 205 | 1.30 |
+| data.bls.gov | 1 | 0.00 |
+| data.bts.gov | 11 | 1.23 |
+| data.cdc.gov | 19 | 12.04 |
+| data.census.gov | 14 | 0.00 |
+| gis.cdc.gov | 2 | 0.00 |
+| ir.eia.gov | 3 | 0.00 |
+| nces.ed.gov | 148 | 0.28 |
+| ncses.nsf.gov | 214 | 12.35 |
+| quickstats.nass.usda.gov | 1 | 0.00 |
+| sa.www4.irs.gov | 4 | 0.00 |
+| tools.bea.gov | 5 | 0.00 |
+| tools.cdc.gov | 2 | 0.00 |
+| wonder.cdc.gov | 2 | 0.00 |
+| www.aphis.usda.gov | 142 | 2.94 |
+| www.bea.gov | 238 | 8.05 |
+| www.bls.gov | 80 | 0.10 |
+| www.bts.gov | 72 | 0.03 |
+| www.cdc.gov | 461 | 3.46 |
+| www.census.gov | 296 | 3.10 |
+| www.eia.gov | 160 | 3.25 |
+| www.ers.usda.gov | 273 | 3.67 |
+| www.federalreserve.gov | 130 | 0.88 |
+| www.irs.gov | 204 | 8.39 |
+| www.nass.usda.gov | 50 | 0.17 |
+| www.samhsa.gov | 72 | 0.01 |
+| www.ssa.gov | 72 | 0.03 |
+| wwwn.cdc.gov | 3 | 0.00 |
