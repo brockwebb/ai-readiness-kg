@@ -1,0 +1,40 @@
+{
+ "task": "cc_tasks/2026-09-09_report_draft.md",
+ "cycle": "spot_census_2026-12-11",
+ "params_hash": "1440e3b550c7180bc10a6b2a9e3bbe00e9b0f71922ba3f1e4c26a292bda16fc7",
+ "scope": "spot",
+ "spot_targets": [
+  "CENSUS"
+ ],
+ "measured_on": "2026-12-11",
+ "note": "Every cell names the Finding it came from. The five surface-judged tier-0 legs are read from the body's `home:` surface and A12 from its `host:` well-known surface; this cycle's home and flagship surfaces disagree on 3 of those cells across 1 bodies, so the surface is named on every row. Tier C reference hosts enter no Tier A denominator and appear on no agency matrix (DD-059).",
+ "surface_disagreements": {
+  "cells": 3,
+  "bodies": 1,
+  "comparable_bodies": 1,
+  "compared_legs": [
+   "A4",
+   "A5",
+   "A10",
+   "A11-declared"
+  ]
+ },
+ "legs_withdrawn": [
+  {
+   "leg": "G1-D",
+   "effective": "cycle 5 (this params_hash forward)",
+   "decision": "DD-066",
+   "construct": "uncertainty present for the human reader and absent from the markup",
+   "why": "the host-level surface is a home page, which carries no estimate, so the leg cannot hold the property it measures and every verdict on it is structural"
+  }
+ ],
+ "tier": "C",
+ "legs": [
+  "A4",
+  "A5",
+  "A10",
+  "A11-declared",
+  "A12"
+ ],
+ "rows": []
+}
