@@ -14,7 +14,7 @@ Every row is read from the harness itself: `params.yaml`, the `scan.collectors` 
 | `lighthouse` | 0.1.0 | stdlib only | `available`, `classify_exception`, `classify_status`, `fetch` | A10 | `RULE-A10-v3` |
 | `links` | 0.2.0 | stdlib only | `account`, `candidates`, `classify_exception`, `classify_status` | A1, A3 | `RULE-A1-v5`, `RULE-A3-v8` |
 | `robots` | 0.1.0 | `protego` | `classify_exception`, `classify_status`, `fetch`, `store_evidence` | A11-declared, A12, A4, A5, D2 | `RULE-A11-declared-v2`, `RULE-A12-v3`, `RULE-A4-v1`, `RULE-A5-v2`, `RULE-D2-v1` |
-| `sitemap` | 0.1.0 | `usp`, `xml` | `classify_exception`, `classify_status`, `fetch`, `same_site` | A5 | `RULE-A5-v2` |
+| `sitemap` | 0.2.0 | `gzip`, `usp`, `xml` | `classify_exception`, `classify_status`, `fetch`, `same_site` | A5 | `RULE-A5-v2` |
 | `structured_data` | 0.1.0 | `extruct` | `classify_exception`, `classify_status`, `fetch`, `store_evidence` | A13, A6, A8, B1, B2, B5, D1 | `RULE-A13-v1`, `RULE-A6-v2`, `RULE-A8-v4`, `RULE-B1-v4`, `RULE-B2-v1`, `RULE-B5-v1`, `RULE-D1-v6` |
 | `v2clauses` | 0.1.0 | `jsonschema`, `pyshacl`, `rdflib` | `api_declarations`, `changelog_entries`, `content_signals`, `dcat_record_fields` | A11-declared, A13, A2, A4, A6, A8, B1, B2, B4, B5, D1, D2, D3, D4, F4, G4 | `RULE-A11-declared-v2`, `RULE-A13-v1`, `RULE-A2-v6`, `RULE-A4-v1`, `RULE-A6-v2`, `RULE-A8-v4`, `RULE-B1-v4`, `RULE-B2-v1`, `RULE-B4-v3`, `RULE-B5-v1`, `RULE-D1-v6`, `RULE-D2-v1`, `RULE-D3-v3`, `RULE-D4-v5`, `RULE-F4-v5`, `RULE-G4-v3` |
 

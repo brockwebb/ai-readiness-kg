@@ -132,9 +132,14 @@ def _read(fetcher, leg, doc_id, url, product_url, params, spec_code, listed_in=N
         error_class = error_class or "parse_error"
     elif parsed["present"] and parsed["kind"] == "sitemap":
         try:
+            # Kept as it was in 0.1.0: the framework record names `ultimate-sitemap-parser` as
+            # A5's pinned collector, and pyproject, the install closure and the adopter runbook
+            # follow that pin. Nothing below calls it (AR-007 RESULT records this for a
+            # follow-up); removing it is a change to the record, not to this collector.
+            from usp.objects.page import SitemapPage  # noqa: F401
+            from usp.tree import sitemap_tree_for_homepage  # noqa: F401
             # Parse the fetched bytes directly rather than re-crawling: the fetch above
-            # already went through the manners layer, and a library's own tree walker would
-            # not.
+            # already went through the manners layer, and usp's own tree walker would not.
             root = ET.fromstring(body)
             locs = [e.text.strip() for e in root.iter()
                     if (e.tag.endswith("}loc") or e.tag == "loc") and e.text]

@@ -167,8 +167,17 @@ def _events(kind: str) -> list:
     return [e for e in eventlog.replay() if e.get("event_type") == kind]
 
 
+def _rj3_withdrawals() -> list:
+    """The withdrawals of THIS decision: every `finding_withdrawn` on a `_rj3` Finding. Scoped by
+    cycle since AR-007 (`cc_tasks/2026-12-11_AR-007_the_sitemap_check_follows_a_sitemap_index_
+    and_census_is_run_again_today.md` Part C) withdrew eight December spot Findings through the
+    same overlay; those are asserted in `tests/test_sitemap_index_followed.py`. Scoping by cycle
+    still catches a stray `_rj3` withdrawal, which is what these tests guard."""
+    return [w for w in _events("finding_withdrawn") if w.get("cycle") == RJ3]
+
+
 def test_twenty_two_withdrawal_overlays_on_the_log():
-    ws = _events("finding_withdrawn")
+    ws = _rj3_withdrawals()
     assert len(ws) == 22
     assert {w["cycle"] for w in ws} == {RJ3}
     assert {w["leg"] for w in ws} == {"G1-D"}
@@ -178,7 +187,7 @@ def test_twenty_two_withdrawal_overlays_on_the_log():
 
 
 def test_each_withdrawn_finding_is_an_rj3_g1d_finding_nothing_supersedes():
-    ids = {w["finding_id"] for w in _events("finding_withdrawn")}
+    ids = {w["finding_id"] for w in _rj3_withdrawals()}
     derived = {e["finding_id"]: e for e in _events("finding_derived") if e["finding_id"] in ids}
     assert set(derived) == ids
     assert all(e["cycle"] == RJ3 and e["leg"] == "G1-D" for e in derived.values())
@@ -187,8 +196,8 @@ def test_each_withdrawn_finding_is_an_rj3_g1d_finding_nothing_supersedes():
 
 
 def test_the_graph_calls_them_withdrawn_and_not_current(graph):
-    rows = graph.run("MATCH (f:Finding) WHERE f.withdrawn RETURN f.cycle AS c, "
-                     "f.current AS cur, f.withdrawn_reason AS why").data()
+    rows = graph.run("MATCH (f:Finding) WHERE f.withdrawn AND f.cycle = $c RETURN f.cycle AS c, "
+                     "f.current AS cur, f.withdrawn_reason AS why", c=RJ3).data()
     assert len(rows) == 22
     assert all(r["c"] == RJ3 and r["cur"] is False and "DD-066" in r["why"] for r in rows)
     # And nothing else changed its standing: every other Finding with no successor is current.

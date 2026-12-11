@@ -175,3 +175,17 @@ def test_a_gzipped_child_is_read(site, tmp_path):
     _f, obs, finding = _run(base, product, params)
     assert finding.verdict == "pass", (finding.reason,
                                        [(o.target_url, o.parsed) for o in obs])
+
+
+def test_the_two_december_census_a5_results_are_withdrawn_on_the_log():
+    """AR-007 Part C step 1: the eight A5 Findings on CENSUS from `spot_census_2026-12-10` and
+    `spot_census_2026-12-10b` carry a `finding_withdrawn` overlay naming the faulty method and
+    the run that replaces them; nothing else of December's is withdrawn."""
+    from kg import eventlog
+    ws = [e for e in eventlog.replay() if e.get("event_type") == "finding_withdrawn"
+          and str(e.get("cycle", "")).startswith("spot_census_2026-12-10")]
+    assert len(ws) == 8 and len({w["finding_id"] for w in ws}) == 8
+    assert {w["cycle"] for w in ws} == {"spot_census_2026-12-10", "spot_census_2026-12-10b"}
+    assert {w["leg"] for w in ws} == {"A5"}
+    assert all(w["replaced_by"] == "spot_census_2026-12-11" and "sitemap INDEX" in w["reason"]
+               for w in ws)
