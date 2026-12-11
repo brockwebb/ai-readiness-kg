@@ -192,6 +192,25 @@ dispatch:
   launchd_label: com.brock.airkg-dispatch
   # AD-038-R17: the OODA knowledge source's session timeout in seconds (it holds nothing); 0 is off.
   ooda_grace_s: 0
+  # The re-gate run in the task's worktree when main changed a file it changed (AD-034 decision 3).
+  #
+  # Also THE FLOOR (AR-009 Part A): when a branch reaches the merge round with no evidence that a
+  # gate passed (its task file's Parts carry no `check:` line, so the Stop gate ran none), the
+  # round runs this command itself instead of blocking the task `ungated` (seldon
+  # `commands/dispatch_worktree.py`, the `ungated` branch after `gate_evidence`; filing c9b931e4).
+  # AR-005, AR-006 and AR-007 were stranded in kept worktrees for want of it.
+  #
+  # Written by `seldon dispatch adopt --gate-command` (a present key is never rewritten).
+  # Two parts, and why each:
+  #   * `scripts/seed_worktree_from_primary.sh` first: the round runs this in the task's worktree,
+  #     which lacks the gitignored corpus binaries and state the suite reads, so an unseeded gate
+  #     is red on data, not code (AR-006 RESULT §1; `logs/ar009_unseeded_gate_fast.log`).
+  #   * `make gate-task`, not `gate-fast`: one command serves every branch, and the round cannot
+  #     choose a tier by write set. CLAUDE.md "Suite tiers" makes gate-task the gate for any write
+  #     set touching scan rules, collectors or the record, so the floor is the tier that is correct
+  #     for all of them; the re-derivation it adds is about ten seconds (AR-010 RESULT §5).
+  # Changing it: `tests/test_merge_gate_declared.py` fails on an absent or empty value.
+  gate_command: bash scripts/seed_worktree_from_primary.sh && make gate-task
 
 prior_art:
   # AD-036 (seldon): the prior-art receipts gate, by REFERENCE to seldon's one definition, never a copy (SQ-010
