@@ -9,7 +9,6 @@
 **Network:** allowlist: www.bea.gov, apps.bea.gov, bjs.ojp.gov, www.bls.gov, api.bls.gov, www.bts.gov, www.census.gov, api.census.gov, data.census.gov, www2.census.gov, www.federalreserve.gov, www.eia.gov, api.eia.gov, www.ers.usda.gov, www.aphis.usda.gov, www.nass.usda.gov, quickstats.nass.usda.gov, nces.ed.gov, www.cdc.gov, data.cdc.gov, ncses.nsf.gov, www.ssa.gov, www.samhsa.gov, www.irs.gov, 127.0.0.1, localhost
 **Framework layer served (DN-005 §5 rule 1):** DN-005 §2.2 Tier M, per body, for all sixteen bodies of the frame, on request.
 **Exclusive:** yes
-**After:** 266c8ffd
 **Touches:** demo/2026-12-11/, state/, events/, docs/, mcp/, cc_tasks/
 **Parts:** A 0.6, B 0.4.
 
