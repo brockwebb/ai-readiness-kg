@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+. "$(dirname "$0")/check_protected_lib.sh"
 # Protected paths for `cc_tasks/2026-12-11_AR-009_a_branch_with_no_check_line_is_still_gated_and_the_three_stranded_tasks_are_closed.md`.
 #
 # AR-009 changes no check, rule, run or result ("What NOT to do"). Its write set is one config key,
