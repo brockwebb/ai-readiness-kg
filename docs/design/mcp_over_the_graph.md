@@ -274,7 +274,7 @@ One real call each, with the answer the tool gave. Long lists are cut to 2 entri
           }
         ]
       },
-      "… 1 more (elided by mcp/airkg_doc.py, not by the tool)"
+      "… 2 more (elided by mcp/airkg_doc.py, not by the tool)"
     ],
     "note": "A spot cycle measures only the bodies it names, on request, through the same controls and rules as a full cycle. It is never the cycle of record and supersedes nothing; `get_body` shows it beside the snapshot.",
     "locators": [
@@ -556,22 +556,33 @@ One real call each, with the answer the tool gave. Long lists are cut to 2 entri
     "body": "NCHS",
     "snapshot": "scan_2026-10-07_composite_d",
     "snapshot_measured_on": "2026-10-07",
-    "latest": "scan_2026-10-07_composite_d",
-    "latest_measured_on": "2026-10-07",
-    "latest_is_spot": false,
+    "latest": "spot_multi_2026-12-11",
+    "latest_measured_on": "2026-12-11",
+    "latest_is_spot": true,
     "passed_since_snapshot": [],
     "still_failing": [
-      "A10",
       "A11-declared",
-      "… 10 more (elided by mcp/airkg_doc.py, not by the tool)"
+      "A2",
+      "… 8 more (elided by mcp/airkg_doc.py, not by the tool)"
     ],
     "failing_since_snapshot": [],
-    "other_changes": [],
+    "other_changes": [
+      {
+        "leg": "A10",
+        "snapshot": "fail",
+        "latest": "error"
+      },
+      {
+        "leg": "A5",
+        "snapshot": "fail",
+        "latest": "error"
+      }
+    ],
     "judged_on_one_only": [],
     "latest_verdicts": {
       "A4": "pass",
-      "A5": "fail",
-      "A10": "fail",
+      "A5": "error",
+      "A10": "error",
       "A11-declared": "fail",
       "A12": "pass",
       "A1": "error",
@@ -592,16 +603,16 @@ One real call each, with the answer the tool gave. Long lists are cut to 2 entri
       "D3": "error",
       "G4": "error"
     },
-    "sentence": "NCHS's latest measurement is the snapshot scan_2026-10-07_composite_d; no spot cycle has measured it since.",
+    "sentence": "NCHS measured again by spot cycle spot_multi_2026-12-11 on 2026-12-11 (snapshot scan_2026-10-07_composite_d, measured 2026-10-07). passed since the snapshot: none; still failing: A11-declared, A2, A6, A8, B2, B3, B5, D1, D2, F4.",
     "locators": [
       {
         "kind": "matrix",
-        "path": "docs/reports/scan_matrix_tierA_2026-10-07_composite_d.json",
+        "path": "docs/reports/scan_matrix_tierA_spot_multi_2026-12-11.json",
         "cell": "NCHS/A4"
       },
       {
         "kind": "matrix",
-        "path": "docs/reports/scan_matrix_product_2026-10-07_composite_d.json",
+        "path": "docs/reports/scan_matrix_product_spot_multi_2026-12-11.json",
         "cell": "NCHS/A1"
       },
       {
@@ -623,8 +634,8 @@ One real call each, with the answer the tool gave. Long lists are cut to 2 entri
       "rule_id": "RULE-A4-v1",
       "evidence": [
         {
-          "error_class": null,
           "error_class_recorded": null,
+          "error_class": null,
           "collector": "robots",
           "leg": "A4",
           "surface_doc_id": "home:www.cdc.gov",
@@ -670,8 +681,8 @@ One real call each, with the answer the tool gave. Long lists are cut to 2 entri
       "rule_id": "RULE-A5-v2",
       "evidence": [
         {
-          "error_class": null,
           "error_class_recorded": null,
+          "error_class": null,
           "collector": "sitemap",
           "leg": "A5",
           "surface_doc_id": "home:www.cdc.gov",
@@ -692,8 +703,8 @@ One real call each, with the answer the tool gave. Long lists are cut to 2 entri
           }
         },
         {
-          "error_class": "http_4xx",
           "error_class_recorded": "http_4xx",
+          "error_class": "http_4xx",
           "collector": "sitemap",
           "leg": "A5",
           "surface_doc_id": "home:www.cdc.gov",
@@ -756,11 +767,11 @@ One real call each, with the answer the tool gave. Long lists are cut to 2 entri
   "body": "NCHS",
   "leg": null,
   "failing_legs": [
-    "A10",
     "A11-declared",
-    "… 10 more (elided by mcp/airkg_doc.py, not by the tool)"
+    "A2",
+    "… 8 more (elided by mcp/airkg_doc.py, not by the tool)"
   ],
-  "failing_legs_from": "scan_2026-10-07_composite_d",
+  "failing_legs_from": "spot_multi_2026-12-11",
   "bodies_failing_now_from": "scan_2026-10-07_composite_d",
   "bodies_on_cycle": 16,
   "notional": "(notional)",
@@ -885,7 +896,7 @@ One real call each, with the answer the tool gave. Long lists are cut to 2 entri
         }
       ]
     },
-    "… 31 more (elided by mcp/airkg_doc.py, not by the tool)"
+    "… 26 more (elided by mcp/airkg_doc.py, not by the tool)"
   ],
   "locators": [
     {
@@ -1142,8 +1153,8 @@ One real call each, with the answer the tool gave. Long lists are cut to 2 entri
   "evidence_unretained": false,
   "observations": [
     {
-      "error_class": null,
       "error_class_recorded": null,
+      "error_class": null,
       "collector": "robots",
       "leg": "A4",
       "surface_doc_id": "home:www.cdc.gov",

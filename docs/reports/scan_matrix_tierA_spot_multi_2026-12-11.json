@@ -1,0 +1,610 @@
+{
+ "task": "cc_tasks/2026-09-09_report_draft.md",
+ "cycle": "spot_multi_2026-12-11",
+ "params_hash": "1440e3b550c7180bc10a6b2a9e3bbe00e9b0f71922ba3f1e4c26a292bda16fc7",
+ "scope": "spot",
+ "spot_targets": [
+  "BEA",
+  "BJS",
+  "BLS",
+  "BTS",
+  "CENSUS",
+  "DRSMSU",
+  "EIA",
+  "ERS",
+  "NAHMSAPHIS",
+  "NASS",
+  "NCES",
+  "NCHS",
+  "NCSES",
+  "ORES",
+  "SAMHSACBHS",
+  "SOI"
+ ],
+ "measured_on": "2026-12-11",
+ "note": "Every cell names the Finding it came from. The five surface-judged tier-0 legs are read from the body's `home:` surface and A12 from its `host:` well-known surface; this cycle's home and flagship surfaces disagree on 13 of those cells across 6 bodies, so the surface is named on every row.",
+ "surface_disagreements": {
+  "cells": 13,
+  "bodies": 6,
+  "comparable_bodies": 16,
+  "compared_legs": [
+   "A4",
+   "A5",
+   "A10",
+   "A11-declared"
+  ]
+ },
+ "legs_withdrawn": [
+  {
+   "leg": "G1-D",
+   "effective": "cycle 5 (this params_hash forward)",
+   "decision": "DD-066",
+   "construct": "uncertainty present for the human reader and absent from the markup",
+   "why": "the host-level surface is a home page, which carries no estimate, so the leg cannot hold the property it measures and every verdict on it is structural"
+  }
+ ],
+ "tier": "A",
+ "parent_host": {
+  "decision": "DN-012 d5",
+  "task": "cc_tasks/2026-10-06_scoring_frontier_parent_host_counts.md",
+  "legs": [
+   "A4",
+   "A5",
+   "A11-declared",
+   "D4",
+   "A12",
+   "B1",
+   "B4",
+   "D3",
+   "G4",
+   "D2",
+   "A13"
+  ],
+  "bodies": [
+   {
+    "body": "DRSMSU",
+    "host": "www.federalreserve.gov",
+    "answers_for": "Board of Governors of the Federal Reserve System",
+    "signals": [
+     "the frame's home surface for the body is `https://www.federalreserve.gov/econres/rsmecs-staff.htm`, a section of `www.federalreserve.gov` rather than its root"
+    ],
+    "cells": {
+     "A4": 1,
+     "A5": 1,
+     "A11-declared": 1,
+     "A12": 1,
+     "D4": 1,
+     "B1": 1,
+     "B4": 1,
+     "D2": 1,
+     "D3": 1,
+     "G4": 1
+    }
+   },
+   {
+    "body": "NAHMSAPHIS",
+    "host": "www.aphis.usda.gov",
+    "answers_for": "Department of Agriculture",
+    "signals": [
+     "the frame's home surface for the body is `https://www.aphis.usda.gov/aphis/ourfocus/animalhealth/monitoring-and-surveillance/nahms`, a section of `www.aphis.usda.gov` rather than its root"
+    ],
+    "cells": {
+     "A4": 1,
+     "A5": 1,
+     "A11-declared": 1,
+     "A12": 1,
+     "D4": 1,
+     "B1": 1,
+     "B4": 1,
+     "D2": 1,
+     "D3": 1,
+     "G4": 1
+    }
+   },
+   {
+    "body": "NCHS",
+    "host": "www.cdc.gov",
+    "answers_for": "Centers for Disease Control and Prevention",
+    "signals": [
+     "the cycle-1 roster row carries `host_shared_with: Centers for Disease Control and Prevention` (assessment/harness/scan/targets.yaml)",
+     "the frame's home surface for the body is `https://www.cdc.gov/nchs/index.htm`, a section of `www.cdc.gov` rather than its root"
+    ],
+    "cells": {
+     "A4": 1,
+     "A5": 1,
+     "A11-declared": 1,
+     "A12": 1,
+     "D4": 2,
+     "B1": 2,
+     "B4": 2,
+     "D2": 2,
+     "D3": 2,
+     "G4": 2
+    }
+   },
+   {
+    "body": "ORES",
+    "host": "www.ssa.gov",
+    "answers_for": "Social Security Administration",
+    "signals": [
+     "the .gov registry attributes `ssa.gov` to Social Security Administration, the roster's parent department, with no suborganization, and `www.ssa.gov` is that domain itself (state/fss_department_domains_2026-09.json)"
+    ],
+    "cells": {
+     "A4": 1,
+     "A5": 1,
+     "A11-declared": 1,
+     "A12": 1,
+     "D4": 1,
+     "B1": 1,
+     "B4": 1,
+     "D2": 1,
+     "D3": 1,
+     "G4": 1
+    }
+   },
+   {
+    "body": "SAMHSACBHS",
+    "host": "www.samhsa.gov",
+    "answers_for": "Substance Abuse and Mental Health Services Administration",
+    "signals": [
+     "the frame's home surface for the body is `https://www.samhsa.gov/about-us/who-we-are/offices-centers/cbhsq`, a section of `www.samhsa.gov` rather than its root"
+    ],
+    "cells": {
+     "A4": 1,
+     "A5": 1,
+     "A11-declared": 1,
+     "A12": 1,
+     "D4": 1,
+     "B1": 1,
+     "B4": 1,
+     "D2": 1,
+     "D3": 1,
+     "G4": 1
+    }
+   },
+   {
+    "body": "SOI",
+    "host": "www.irs.gov",
+    "answers_for": "Internal Revenue Service",
+    "signals": [
+     "the frame's home surface for the body is `https://www.irs.gov/statistics/soi-tax-stats-statistics-of-income`, a section of `www.irs.gov` rather than its root"
+    ],
+    "cells": {
+     "A4": 1,
+     "A5": 1,
+     "A11-declared": 1,
+     "A12": 1,
+     "D4": 2,
+     "B1": 2,
+     "B4": 2,
+     "D2": 2,
+     "D3": 2,
+     "G4": 2
+    }
+   }
+  ]
+ },
+ "legs": [
+  "A4",
+  "A5",
+  "A10",
+  "A11-declared",
+  "A12"
+ ],
+ "rows": [
+  {
+   "agency": "BEA",
+   "tier": "A",
+   "host_surface": "home:www.bea.gov",
+   "host_url": "https://www.bea.gov/",
+   "candidate_surface": "host:www.bea.gov",
+   "verdicts": {
+    "A4": "pass",
+    "A5": "fail",
+    "A10": "pass",
+    "A11-declared": "pass",
+    "A12": "pass"
+   },
+   "finding_ids": {
+    "A4": "fnd_cd829b81abb16fa7dcb2e50f",
+    "A5": "fnd_3db1da5a6cc8e24e79c158a6",
+    "A10": "fnd_0d4d4a97e815b68bc21df95d",
+    "A11-declared": "fnd_186f3ea79f2b537333c70503",
+    "A12": "fnd_dcebdafa82c26cf652510c36"
+   },
+   "refused_identified_client": 0,
+   "probes_on_host_surface": 143,
+   "marks": {}
+  },
+  {
+   "agency": "BJS",
+   "tier": "A",
+   "host_surface": "home:bjs.ojp.gov",
+   "host_url": "https://bjs.ojp.gov/",
+   "candidate_surface": "host:bjs.ojp.gov",
+   "verdicts": {
+    "A4": "pass",
+    "A5": "pass",
+    "A10": "pass",
+    "A11-declared": "pass",
+    "A12": "pass"
+   },
+   "finding_ids": {
+    "A4": "fnd_9f7672b25c85e5fc0b385703",
+    "A5": "fnd_0b0bcd5c01935ed4d0a8249c",
+    "A10": "fnd_65d642e5e66cf5ec2993a86c",
+    "A11-declared": "fnd_857c8b9b099736a1e5287f96",
+    "A12": "fnd_2d337d7c420b0e0575e08682"
+   },
+   "refused_identified_client": 0,
+   "probes_on_host_surface": 152,
+   "marks": {}
+  },
+  {
+   "agency": "BLS",
+   "tier": "A",
+   "host_surface": "home:www.bls.gov",
+   "host_url": "https://www.bls.gov/",
+   "candidate_surface": "host:www.bls.gov",
+   "verdicts": {
+    "A4": "error",
+    "A5": "error",
+    "A10": "error",
+    "A11-declared": "error",
+    "A12": "fail"
+   },
+   "finding_ids": {
+    "A4": "fnd_a5fd07fe2a05c1f637885474",
+    "A5": "fnd_3c5774385410cef3f43c4e94",
+    "A10": "fnd_1ab9825075b3e07c0bd5b273",
+    "A11-declared": "fnd_bb88d7116f934b3a5993dda1",
+    "A12": "fnd_b08c3daa87220ef753e86170"
+   },
+   "refused_identified_client": 36,
+   "probes_on_host_surface": 42,
+   "marks": {}
+  },
+  {
+   "agency": "BTS",
+   "tier": "A",
+   "host_surface": "home:www.bts.gov",
+   "host_url": "https://www.bts.gov/",
+   "candidate_surface": "host:www.bts.gov",
+   "verdicts": {
+    "A4": "error",
+    "A5": "error",
+    "A10": "error",
+    "A11-declared": "error",
+    "A12": "fail"
+   },
+   "finding_ids": {
+    "A4": "fnd_5d433c8e2b2d012d22bcbc1b",
+    "A5": "fnd_f57ce981e854d265398cdc82",
+    "A10": "fnd_ef0897d57e9df1eec486f1e8",
+    "A11-declared": "fnd_2843ba4d5c789db95716132e",
+    "A12": "fnd_c8475c6c9ac091d736c55233"
+   },
+   "refused_identified_client": 32,
+   "probes_on_host_surface": 40,
+   "marks": {}
+  },
+  {
+   "agency": "CENSUS",
+   "tier": "A",
+   "host_surface": "home:www.census.gov",
+   "host_url": "https://www.census.gov/",
+   "candidate_surface": "host:www.census.gov",
+   "verdicts": {
+    "A4": "pass",
+    "A5": "error",
+    "A10": "pass",
+    "A11-declared": "pass",
+    "A12": "pass"
+   },
+   "finding_ids": {
+    "A4": "fnd_8037826e625c7ab3398178a1",
+    "A5": "fnd_bf37b7cf11f437a78b9ec792",
+    "A10": "fnd_f448e5002c5454f778dec5dd",
+    "A11-declared": "fnd_17e14685d7976c131ca26113",
+    "A12": "fnd_c92f08d9724a687cca5cbc57"
+   },
+   "refused_identified_client": 5,
+   "probes_on_host_surface": 176,
+   "marks": {}
+  },
+  {
+   "agency": "DRSMSU",
+   "tier": "A",
+   "host_surface": "home:www.federalreserve.gov",
+   "host_url": "https://www.federalreserve.gov/econres/rsmecs-staff.htm",
+   "candidate_surface": "host:www.federalreserve.gov",
+   "verdicts": {
+    "A4": "fail",
+    "A5": "fail",
+    "A10": "pass",
+    "A11-declared": "fail",
+    "A12": "fail"
+   },
+   "finding_ids": {
+    "A4": "fnd_152e4ecc293727ddbced6f83",
+    "A5": "fnd_bf722eff166dd549652dab50",
+    "A10": "fnd_d6c0c30fe65081cc97ac8ec9",
+    "A11-declared": "fnd_78d13d48d831932e83e9bd83",
+    "A12": "fnd_772e14926e840099e2c8334a"
+   },
+   "refused_identified_client": 0,
+   "probes_on_host_surface": 266,
+   "marks": {
+    "A4": "parent_host",
+    "A5": "parent_host",
+    "A11-declared": "parent_host",
+    "A12": "parent_host"
+   }
+  },
+  {
+   "agency": "EIA",
+   "tier": "A",
+   "host_surface": "home:www.eia.gov",
+   "host_url": "https://www.eia.gov/",
+   "candidate_surface": "host:www.eia.gov",
+   "verdicts": {
+    "A4": "pass",
+    "A5": "pass",
+    "A10": "pass",
+    "A11-declared": "pass",
+    "A12": "pass"
+   },
+   "finding_ids": {
+    "A4": "fnd_cc2234ee074e749ac432cd9e",
+    "A5": "fnd_7007aba1d9e115b7e8c83e4b",
+    "A10": "fnd_4d0f26834bd05d74a17c03f0",
+    "A11-declared": "fnd_e3ef383cc424c48fe7ab7276",
+    "A12": "fnd_02267f339a15e6b43568f0c2"
+   },
+   "refused_identified_client": 3,
+   "probes_on_host_surface": 159,
+   "marks": {}
+  },
+  {
+   "agency": "ERS",
+   "tier": "A",
+   "host_surface": "home:www.ers.usda.gov",
+   "host_url": "https://www.ers.usda.gov/",
+   "candidate_surface": "host:www.ers.usda.gov",
+   "verdicts": {
+    "A4": "pass",
+    "A5": "fail",
+    "A10": "pass",
+    "A11-declared": "pass",
+    "A12": "pass"
+   },
+   "finding_ids": {
+    "A4": "fnd_489855cb39eac0cc52022e06",
+    "A5": "fnd_557cfd98e52622c835ff7e70",
+    "A10": "fnd_266ca73e7824a26ec3af26da",
+    "A11-declared": "fnd_8663ddc58c335dc1f61d7b42",
+    "A12": "fnd_e81392a7d2c9c88ee880ad49"
+   },
+   "refused_identified_client": 0,
+   "probes_on_host_surface": 123,
+   "marks": {}
+  },
+  {
+   "agency": "NAHMSAPHIS",
+   "tier": "A",
+   "host_surface": "home:www.aphis.usda.gov",
+   "host_url": "https://www.aphis.usda.gov/aphis/ourfocus/animalhealth/monitoring-and-surveillance/nahms",
+   "candidate_surface": "host:www.aphis.usda.gov",
+   "verdicts": {
+    "A4": "pass",
+    "A5": "fail",
+    "A10": "pass",
+    "A11-declared": "pass",
+    "A12": "pass"
+   },
+   "finding_ids": {
+    "A4": "fnd_579e239395b45e8b2e7085d5",
+    "A5": "fnd_39d062642a6749797bfaa141",
+    "A10": "fnd_1fced03d6b572656d390e2d6",
+    "A11-declared": "fnd_13c89a5fa303b6ae48836ca6",
+    "A12": "fnd_08862e8e1f8d11bbaa2b1fad"
+   },
+   "refused_identified_client": 0,
+   "probes_on_host_surface": 202,
+   "marks": {
+    "A4": "parent_host",
+    "A5": "parent_host",
+    "A11-declared": "parent_host",
+    "A12": "parent_host"
+   }
+  },
+  {
+   "agency": "NASS",
+   "tier": "A",
+   "host_surface": "home:www.nass.usda.gov",
+   "host_url": "https://www.nass.usda.gov/",
+   "candidate_surface": "host:www.nass.usda.gov",
+   "verdicts": {
+    "A4": "fail",
+    "A5": "error",
+    "A10": "error",
+    "A11-declared": "fail",
+    "A12": "not_applicable"
+   },
+   "finding_ids": {
+    "A4": "fnd_4b7efd34d171b40d02db6138",
+    "A5": "fnd_bf1125b7767f5ae4ccf6f759",
+    "A10": "fnd_16a8f1d86629d7c53f27d8e2",
+    "A11-declared": "fnd_a95d0136f251965fbfa41ed3",
+    "A12": "fnd_29263547442636d93553dd55"
+   },
+   "refused_identified_client": 0,
+   "probes_on_host_surface": 42,
+   "marks": {}
+  },
+  {
+   "agency": "NCES",
+   "tier": "A",
+   "host_surface": "home:nces.ed.gov",
+   "host_url": "https://nces.ed.gov/",
+   "candidate_surface": "host:nces.ed.gov",
+   "verdicts": {
+    "A4": "pass",
+    "A5": "fail",
+    "A10": "pass",
+    "A11-declared": "pass",
+    "A12": "pass"
+   },
+   "finding_ids": {
+    "A4": "fnd_7bb133a3b84914ad01c7e0fe",
+    "A5": "fnd_074c9bdf752c3aa118441dd6",
+    "A10": "fnd_9d397738609b87f4d9a1bf00",
+    "A11-declared": "fnd_63606544151f750a68360bef",
+    "A12": "fnd_52163e814ffccc7e00af3c76"
+   },
+   "refused_identified_client": 0,
+   "probes_on_host_surface": 82,
+   "marks": {}
+  },
+  {
+   "agency": "NCHS",
+   "tier": "A",
+   "host_surface": "home:www.cdc.gov",
+   "host_url": "https://www.cdc.gov/nchs/index.htm",
+   "candidate_surface": "host:www.cdc.gov",
+   "verdicts": {
+    "A4": "pass",
+    "A5": "error",
+    "A10": "error",
+    "A11-declared": "fail",
+    "A12": "pass"
+   },
+   "finding_ids": {
+    "A4": "fnd_ec9c7e8c010cfeae65cf1731",
+    "A5": "fnd_03036a1e43c2f2fd1aa6cad6",
+    "A10": "fnd_2536fbcb3a2284b77791f1a1",
+    "A11-declared": "fnd_e27f8a93b8924bb29beba7b4",
+    "A12": "fnd_13d4dc669c350ecf3ea58210"
+   },
+   "refused_identified_client": 0,
+   "probes_on_host_surface": 959,
+   "marks": {
+    "A4": "parent_host",
+    "A5": "parent_host",
+    "A11-declared": "parent_host",
+    "A12": "parent_host"
+   }
+  },
+  {
+   "agency": "NCSES",
+   "tier": "A",
+   "host_surface": "home:ncses.nsf.gov",
+   "host_url": "https://ncses.nsf.gov/",
+   "candidate_surface": "host:ncses.nsf.gov",
+   "verdicts": {
+    "A4": "pass",
+    "A5": "pass",
+    "A10": "pass",
+    "A11-declared": "pass",
+    "A12": "pass"
+   },
+   "finding_ids": {
+    "A4": "fnd_0ae4173189b070b97bb88fba",
+    "A5": "fnd_177638c60a2dcb8571e5a65a",
+    "A10": "fnd_1b99063d49e7d825e52edab0",
+    "A11-declared": "fnd_aaae1fe536ba81d4043b5691",
+    "A12": "fnd_0b0116aafe46fdc5aa4f357f"
+   },
+   "refused_identified_client": 0,
+   "probes_on_host_surface": 98,
+   "marks": {}
+  },
+  {
+   "agency": "ORES",
+   "tier": "A",
+   "host_surface": "home:www.ssa.gov",
+   "host_url": "https://www.ssa.gov",
+   "candidate_surface": "host:www.ssa.gov",
+   "verdicts": {
+    "A4": "error",
+    "A5": "error",
+    "A10": "error",
+    "A11-declared": "error",
+    "A12": "fail"
+   },
+   "finding_ids": {
+    "A4": "fnd_75e1632e6748565cadd90cd5",
+    "A5": "fnd_a22f6bdcd3a731ad2a820bb2",
+    "A10": "fnd_8b97f4cd6f93a6cb5804d78b",
+    "A11-declared": "fnd_192145f220df8452cdd34bd6",
+    "A12": "fnd_53f2197a9af2f8e51e7eabd8"
+   },
+   "refused_identified_client": 32,
+   "probes_on_host_surface": 34,
+   "marks": {
+    "A4": "parent_host",
+    "A5": "parent_host",
+    "A11-declared": "parent_host",
+    "A12": "parent_host"
+   }
+  },
+  {
+   "agency": "SAMHSACBHS",
+   "tier": "A",
+   "host_surface": "home:www.samhsa.gov",
+   "host_url": "https://www.samhsa.gov/about-us/who-we-are/offices-centers/cbhsq",
+   "candidate_surface": "host:www.samhsa.gov",
+   "verdicts": {
+    "A4": "error",
+    "A5": "error",
+    "A10": "error",
+    "A11-declared": "error",
+    "A12": "fail"
+   },
+   "finding_ids": {
+    "A4": "fnd_ddf8a6264c77d06f2d00acfa",
+    "A5": "fnd_ba3e2b9899ee0308fa7df0aa",
+    "A10": "fnd_54cb1ea1082b11c112c1d1fa",
+    "A11-declared": "fnd_8497a1c97b323a36bb0ab88d",
+    "A12": "fnd_21fb71cb788bd99bc0375cdc"
+   },
+   "refused_identified_client": 32,
+   "probes_on_host_surface": 36,
+   "marks": {
+    "A4": "parent_host",
+    "A5": "parent_host",
+    "A11-declared": "parent_host",
+    "A12": "parent_host"
+   }
+  },
+  {
+   "agency": "SOI",
+   "tier": "A",
+   "host_surface": "home:www.irs.gov",
+   "host_url": "https://www.irs.gov/statistics/soi-tax-stats-statistics-of-income",
+   "candidate_surface": "host:www.irs.gov",
+   "verdicts": {
+    "A4": "pass",
+    "A5": "pass",
+    "A10": "pass",
+    "A11-declared": "pass",
+    "A12": "pass"
+   },
+   "finding_ids": {
+    "A4": "fnd_0b26fe9c26ff1134f4e9bd70",
+    "A5": "fnd_76dbe7906a28c7e03539ea29",
+    "A10": "fnd_81b28f251502766f87389357",
+    "A11-declared": "fnd_b206ce73f8f31cc90dee357d",
+    "A12": "fnd_9d182a36df6d72bad34a866c"
+   },
+   "refused_identified_client": 0,
+   "probes_on_host_surface": 169,
+   "marks": {
+    "A4": "parent_host",
+    "A5": "parent_host",
+    "A11-declared": "parent_host",
+    "A12": "parent_host"
+   }
+  }
+ ]
+}
